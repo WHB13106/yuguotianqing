@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>车 · 从一辆战车到一个符号</title>
+<meta name="description" content="汉字「车」的源流与字形演变：从甲骨文的一辆战车，到简体字的四画。含可拖动字形时间轴、部件迁移对照、车部十二字卡、义项引申链、成语六则与连线自测。">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ================= 基础 ================= */
+:root{
+  --bg:#12100c;
+  --bg-2:#181510;
+  --paper:#e7ddc6;
+  --paper-2:#bdb197;
+  --paper-3:#8b816b;
+  --gold:#c39a4e;
+  --gold-2:#e4c785;
+  --red:#b0422d;
+  --red-2:#d4654a;
+  --line:rgba(231,221,198,.13);
+  --line-2:rgba(231,221,198,.28);
+  --serif:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
+  --sans:'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--paper);
+  font-family:var(--sans);
+  font-weight:300;
+  line-height:1.85;
+  letter-spacing:.01em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(196,154,78,.13), transparent 60%),
+    radial-gradient(70% 60% at 90% 10%, rgba(176,66,45,.08), transparent 65%),
+    radial-gradient(80% 70% at 0% 100%, rgba(196,154,78,.05), transparent 60%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(231,221,198,.055) .6px, transparent .7px);
+  background-size:3px 3px;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+/* ================= 顶部导航 ================= */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;background:linear-gradient(90deg,var(--gold),var(--gold-2));box-shadow:0 0 12px rgba(228,199,133,.5)}
+.nav{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:13px clamp(16px,4vw,48px);
+  background:rgba(18,16,12,.72);
+  backdrop-filter:blur(14px) saturate(1.1);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);
+  border-bottom:1px solid var(--line);
+}
+.nav-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.nav-seal{
+  width:30px;height:30px;flex:0 0 auto;display:grid;place-items:center;
+  border:1px solid rgba(196,154,78,.55);color:var(--gold-2);
+  font-family:var(--serif);font-size:15px;line-height:1;
+  background:rgba(176,66,45,.12);
+}
+.nav-brand span{font-family:var(--serif);font-size:14px;letter-spacing:.16em;color:var(--paper-2);white-space:nowrap}
+.nav-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:clamp(8px,1.8vw,22px);font-size:12px;letter-spacing:.1em;color:var(--paper-3)}
+.nav-links a{position:relative;padding:2px 0;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:var(--gold);transition:width .35s var(--ease)}
+.nav-links a:hover,.nav-links a.is-on{color:var(--gold-2)}
+.nav-links a:hover::after,.nav-links a.is-on::after{width:100%}
+
+/* ================= 通用版式 ================= */
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+section{position:relative;z-index:1}
+section[id]{scroll-margin-top:74px}
+.sec{padding:clamp(64px,9vw,116px) 0}
+.sec-head{display:flex;align-items:flex-start;gap:clamp(14px,2vw,26px);margin-bottom:clamp(30px,4vw,52px)}
+.sec-num{
+  flex:0 0 auto;font-family:var(--serif);font-size:13px;color:var(--gold);
+  letter-spacing:.2em;padding-top:6px;
+}
+.sec-title{min-width:0}
+.sec-title h2{
+  font-family:var(--serif);font-weight:600;font-size:clamp(26px,4.2vw,40px);
+  line-height:1.3;letter-spacing:.08em;color:var(--paper);
+}
+.sec-title p{margin-top:8px;font-size:13px;letter-spacing:.14em;color:var(--paper-3)}
+.hair{height:1px;background:linear-gradient(90deg,var(--line-2),transparent 75%)}
+
+/* 进入视口动画 */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* ================= 封面 ================= */
+.hero{
+  min-height:100svh;display:flex;align-items:center;
+  padding:clamp(60px,9vh,110px) 0 clamp(40px,7vh,80px);
+  overflow:hidden;
+}
+.hero-grid{
+  width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px);
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,60px);align-items:center;
+}
+.hero-copy{min-width:0}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:11.5px;letter-spacing:.34em;color:var(--paper-3)}
+.eyebrow i{display:inline-block;width:36px;height:1px;background:var(--gold)}
+.hero-title{
+  margin-top:clamp(18px,3vh,30px);
+  font-family:var(--serif);font-weight:600;line-height:1;
+  color:var(--paper);
+  display:flex;align-items:flex-end;gap:clamp(12px,2vw,22px);
+}
+.hero-title .zi{
+  font-size:clamp(88px,15vw,168px);letter-spacing:.04em;
+  text-shadow:0 0 60px rgba(196,154,78,.28);
+}
+.hero-title .side{
+  font-size:12px;letter-spacing:.3em;color:var(--paper-3);line-height:2.1;
+  padding-bottom:14px;white-space:nowrap;
+}
+.lede{
+  margin-top:clamp(20px,3.2vh,34px);max-width:34em;
+  font-size:clamp(14px,1.35vw,16px);line-height:2.15;color:var(--paper-2);
+}
+.lede b{color:var(--gold-2);font-weight:400}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(22px,3vh,34px)}
+.meta{
+  display:flex;align-items:baseline;gap:8px;
+  padding:7px 13px;border:1px solid var(--line);
+  font-size:11.5px;letter-spacing:.1em;color:var(--paper-3);
+  background:rgba(231,221,198,.025);
+}
+.meta b{font-family:var(--serif);font-size:14px;color:var(--gold-2);font-weight:400;letter-spacing:.06em}
+
+.hero-art{min-width:0;position:relative;display:flex;flex-direction:column;align-items:center}
+.art-frame{
+  position:relative;width:100%;max-width:min(46vw,420px);aspect-ratio:1;
+  padding:clamp(14px,2vw,24px);
+}
+.art-frame .plate{
+  position:relative;width:100%;height:100%;
+  border:1px solid rgba(196,154,78,.22);
+  background:
+    radial-gradient(80% 80% at 50% 45%, rgba(196,154,78,.10), transparent 70%),
+    linear-gradient(160deg, rgba(231,221,198,.035), transparent 60%);
+  display:grid;place-items:center;
+  overflow:hidden;
+}
+.art-frame .plate::before,
+.art-frame .plate::after{
+  content:"";position:absolute;background:rgba(176,66,45,.20);
+}
+.art-frame .plate::before{left:50%;top:6%;bottom:6%;width:1px}
+.art-frame .plate::after{top:50%;left:6%;right:6%;height:1px}
+.glyph-svg{width:100%;height:100%;position:relative;z-index:2}
+.art-cap{margin-top:14px;font-size:11px;letter-spacing:.2em;color:var(--paper-3);text-align:center;line-height:1.9}
+.scroll-cue{
+  position:absolute;left:50%;bottom:clamp(14px,3vh,30px);transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-size:10px;letter-spacing:.3em;color:var(--paper-3);
+}
+.scroll-cue .bar{width:1px;height:44px;background:linear-gradient(180deg,var(--gold),transparent);animation:cue 2.4s infinite var(--ease)}
+@keyframes cue{0%{opacity:.2;transform:scaleY(.4);transform-origin:top}50%{opacity:1;transform:scaleY(1)}100%{opacity:.2;transform:scaleY(.4);transform-origin:bottom}}
+
+/* ================= 源起 ================= */
+.origin-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,72px);align-items:start}
+.origin-text p{margin-bottom:1.15em;color:var(--paper-2);font-size:clamp(14px,1.3vw,15.5px);line-height:2.2;text-indent:2em}
+.origin-text p:last-child{margin-bottom:0}
+.origin-text .drop{
+  float:left;font-family:var(--serif);font-size:3.1em;line-height:.86;
+  padding:.06em .16em 0 0;color:var(--gold-2);
+}
+.quote-block{
+  border-left:1px solid rgba(196,154,78,.4);
+  padding:6px 0 6px clamp(16px,2vw,24px);
+}
+.quote-block .q{
+  font-family:var(--serif);font-size:clamp(19px,2.4vw,25px);line-height:1.95;
+  letter-spacing:.1em;color:var(--paper);
+}
+.quote-block .src{margin-top:12px;font-size:11.5px;letter-spacing:.16em;color:var(--paper-3)}
+.quote-block .note{margin-top:16px;font-size:12.5px;line-height:2;color:var(--paper-3)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+.stat{background:rgba(231,221,198,.03);padding:18px 16px}
+.stat b{display:block;font-family:var(--serif);font-size:clamp(22px,2.6vw,28px);color:var(--gold-2);font-weight:400;letter-spacing:.02em}
+.stat span{display:block;margin-top:2px;font-size:11px;letter-spacing:.14em;color:var(--paper-3)}
+
+/* ================= 时间轴 ================= */
+/* ================= 时间轴 ================= */
+.tl{margin-top:clamp(16px,2.4vw,26px)}
+.tl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.tl-k{font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--gold-2)}
+.tl-hint{font-size:11px;letter-spacing:.1em;color:var(--paper-3)}
+.tl-track{position:relative;height:82px;margin-top:10px;touch-action:none;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}
+.tl-track.is-drag{cursor:grabbing}
+.tl-base,.tl-fill{position:absolute;top:35px;height:2px;left:8.3333%}
+.tl-base{right:8.3333%;background:var(--line-2)}
+.tl-fill{width:0;background:linear-gradient(90deg,var(--gold),var(--gold-2));transition:width .55s var(--ease);box-shadow:0 0 14px rgba(228,199,133,.3)}
+.tl-node{position:absolute;top:0;width:16.6667%;height:82px;display:grid;grid-template-rows:26px 20px auto;justify-items:center;text-align:center;padding:0}
+.tl-node .nm{font-family:var(--serif);font-size:13px;letter-spacing:.1em;color:var(--paper-3);transition:color .3s;white-space:nowrap}
+.tl-node .dot{width:9px;height:9px;border-radius:50%;background:var(--paper-3);align-self:center;transition:.35s var(--ease)}
+.tl-node .yr{font-size:10px;letter-spacing:.04em;color:var(--paper-3);opacity:.66;margin-top:2px;white-space:nowrap}
+.tl-node.is-past .nm{color:var(--paper-2)}
+.tl-node.is-past .dot{background:rgba(196,154,78,.55)}
+.tl-node.is-on .nm{color:var(--gold-2)}
+.tl-node.is-on .dot{background:var(--gold-2);transform:scale(1.12);box-shadow:0 0 0 3px rgba(196,154,78,.14),0 0 16px rgba(228,199,133,.55)}
+.tl-knob{position:absolute;top:28.5px;left:8.3333%;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;border:1px solid rgba(228,199,133,.85);background:rgba(18,16,12,.9);transition:left .55s var(--ease);pointer-events:none;box-shadow:0 0 16px rgba(228,199,133,.45);display:grid;place-items:center}
+.tl-knob b{width:5px;height:5px;border-radius:50%;background:var(--gold-2);display:block}
+.tl-track.is-drag .tl-knob{transition:none}
+.tl-ctrl{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.tl-btn{padding:7px 14px;border:1px solid var(--line-2);font-size:11.5px;letter-spacing:.1em;color:var(--paper-2);transition:.3s}
+.tl-btn:hover{border-color:rgba(196,154,78,.6);color:var(--gold-2);background:rgba(196,154,78,.08)}
+.tl-btn:disabled{opacity:.35;cursor:default}
+.tl-btn.is-play{border-color:rgba(196,154,78,.5);color:var(--gold-2);background:rgba(196,154,78,.09)}
+.tl-btn.is-on{border-color:rgba(176,66,45,.6);background:rgba(176,66,45,.16);color:var(--paper)}
+
+.stage{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(26px,4.5vw,64px);margin-top:clamp(24px,3.5vw,40px);align-items:start}
+.glyph-col{min-width:0;position:sticky;top:76px}
+.glyph-frame{
+  position:relative;width:100%;aspect-ratio:1;
+  border:1px solid var(--line);background:rgba(231,221,198,.025);
+  display:grid;place-items:center;overflow:hidden;
+}
+.glyph-frame::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(231,221,198,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(231,221,198,.05) 1px,transparent 1px);
+  background-size:25% 25%;
+  opacity:.55;
+}
+.glyph-frame .tian{
+  position:absolute;left:12.5%;top:12.5%;width:75%;height:75%;
+  border:1px dashed rgba(176,66,45,.25);
+}
+.glyph-frame .tian::before,.glyph-frame .tian::after{content:"";position:absolute;background:rgba(176,66,45,.22)}
+.glyph-frame .tian::before{left:50%;top:0;bottom:0;width:1px}
+.glyph-frame .tian::after{top:50%;left:0;right:0;height:1px}
+.glyph-pane{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(18px,3vw,40px);opacity:0;transform:scale(.96);transition:opacity .55s var(--ease),transform .55s var(--ease);z-index:1}
+.glyph-pane.is-on{opacity:1;transform:none}
+.glyph-pane svg{width:100%;height:100%}
+.zi-kai,.zi-jian{font-family:var(--serif);font-weight:400;line-height:1;color:var(--paper);font-size:clamp(96px,17vw,178px);text-shadow:0 0 50px rgba(196,154,78,.22)}
+.zi-kai{font-family:'Kaiti SC','STKaiti','KaiTi','Noto Serif SC',serif}
+.zi-jian{font-family:var(--sans);font-weight:500;letter-spacing:-.02em}
+.glyph-cap{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:11px;letter-spacing:.16em;color:var(--paper-3)}
+.glyph-cap em{font-style:normal;color:var(--gold)}
+.rot-btn{
+  margin-top:14px;display:inline-flex;align-items:center;gap:8px;
+  padding:8px 14px;border:1px solid rgba(196,154,78,.45);
+  font-size:11.5px;letter-spacing:.14em;color:var(--gold-2);
+  background:rgba(196,154,78,.07);transition:background .3s,border-color .3s;
+}
+.rot-btn:hover{background:rgba(196,154,78,.16);border-color:rgba(196,154,78,.75)}
+.rot-btn[hidden]{display:none}
+
+.text-col{min-width:0;position:relative}
+.era-article{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease),visibility .5s}
+.era-article.is-on{position:relative;opacity:1;visibility:visible;transform:none}
+.era-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:11px;letter-spacing:.18em;color:var(--paper-3)}
+.era-kicker .dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.era-h{font-family:var(--serif);font-weight:600;font-size:clamp(22px,3vw,30px);letter-spacing:.1em;color:var(--paper);margin:10px 0 4px}
+.era-h span{font-size:12px;font-weight:300;letter-spacing:.18em;color:var(--paper-3);margin-left:10px}
+.era-body{margin-top:14px;font-size:clamp(13.8px,1.25vw,15px);line-height:2.2;color:var(--paper-2)}
+.era-points{margin-top:20px;display:grid;gap:9px}
+.era-points li{display:flex;gap:12px;font-size:13px;line-height:1.95;color:var(--paper-2);list-style:none}
+.era-points li i{flex:0 0 auto;font-family:var(--serif);font-style:normal;font-size:11px;color:var(--gold);letter-spacing:.1em;padding-top:2px}
+.era-quote{margin-top:22px;padding:14px 16px;border:1px solid var(--line);background:rgba(176,66,45,.055);display:flex;gap:14px;align-items:flex-start}
+.era-quote .mark{font-family:var(--serif);font-size:22px;line-height:1;color:rgba(176,66,45,.75)}
+.era-quote p{font-family:var(--serif);font-size:14px;line-height:1.95;letter-spacing:.06em;color:var(--paper)}
+.era-quote p span{display:block;margin-top:6px;font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;color:var(--paper-3)}
+
+/* 小篆旋转 */
+.zhuan-wrap{position:relative;width:100%;height:100%}
+.zhuan-wrap svg{width:100%;height:100%;transition:transform 1s var(--ease)}
+.zhuan-wrap.is-rot svg{transform:rotate(90deg)}
+.zhuan-tags{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s .55s}
+.zhuan-wrap.is-rot .zhuan-tags{opacity:1}
+.zhuan-tags span{position:absolute;font-size:11px;letter-spacing:.14em;color:var(--gold-2);transform:translate(-50%,-50%);white-space:nowrap}
+.zhuan-tags .t1{left:13%;top:50%}
+.zhuan-tags .t2{left:50%;top:44%}
+.zhuan-tags .t3{left:87%;top:50%}
+.zhuan-tags .t4{left:50%;top:63%;color:var(--paper-2)}
+
+/* ================= 车体 ================= */
+.anat-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,56px);align-items:start}
+.anat-stage{position:relative;width:100%;aspect-ratio:600/520;border:1px solid var(--line);background:radial-gradient(70% 70% at 50% 45%,rgba(196,154,78,.10),transparent 72%),rgba(231,221,198,.02)}
+.anat-svg{width:100%;height:100%;position:absolute;inset:0}
+.anat-svg .p{fill:none;stroke:#6d5d3d;stroke-width:2.2;transition:stroke .4s,filter .4s}
+.anat-svg .p.yu{fill:rgba(196,154,78,.05)}
+.anat-svg .p.is-on{stroke:var(--gold-2);filter:drop-shadow(0 0 7px rgba(228,199,133,.5))}
+.anat-svg .p.is-on.yu{fill:rgba(196,154,78,.13)}
+.hs{
+  position:absolute;width:26px;height:26px;border-radius:50%;
+  transform:translate(-50%,-50%);
+  border:1px solid rgba(196,154,78,.5);background:rgba(18,16,12,.5);
+  display:grid;place-items:center;z-index:2;
+  transition:border-color .3s,background .3s,box-shadow .3s;
+}
+.hs i{width:6px;height:6px;border-radius:50%;background:rgba(196,154,78,.65);transition:background .3s}
+.hs::after{content:attr(data-name);position:absolute;top:132%;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.14em;color:var(--gold-2);white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
+.hs:hover::after{opacity:1}
+.hs:hover{border-color:var(--gold-2);background:rgba(196,154,78,.18)}
+.hs.is-on{border-color:var(--gold-2);background:rgba(196,154,78,.24);box-shadow:0 0 0 6px rgba(196,154,78,.09)}
+.hs.is-on i{background:var(--gold-2)}
+.anat-note{margin-top:12px;font-size:11px;letter-spacing:.16em;color:var(--paper-3)}
+
+.anat-info{border:1px solid var(--line);background:rgba(231,221,198,.028);padding:clamp(18px,2.4vw,26px)}
+.ai-idx{font-family:var(--serif);font-size:11px;letter-spacing:.2em;color:var(--gold)}
+.ai-name{display:flex;align-items:baseline;gap:12px;margin-top:6px}
+.ai-name h3{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4vw,40px);letter-spacing:.14em;color:var(--paper);line-height:1.2}
+.ai-py{font-size:12px;letter-spacing:.14em;color:var(--paper-3)}
+.ai-desc{margin-top:14px;font-size:13.5px;line-height:2.15;color:var(--paper-2);min-height:5.4em}
+.ai-quote{margin-top:10px;font-family:var(--serif);font-size:12.5px;line-height:1.9;color:var(--paper-3);letter-spacing:.04em}
+.ai-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.12em;color:var(--paper-3)}
+.ai-foot b{color:var(--gold-2);font-weight:400}
+
+/* ================= 车部字卡 ================= */
+.words-meta{display:flex;flex-wrap:wrap;gap:14px 26px;margin-bottom:clamp(22px,3vw,34px);font-size:12px;letter-spacing:.1em;color:var(--paper-3)}
+.words-meta span b{color:var(--gold-2);font-weight:400}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,20px)}
+.card{perspective:1200px;height:318px;cursor:pointer;outline:none}
+.card:focus-visible .card-inner{box-shadow:0 0 0 1px var(--gold-2)}
+.card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .85s var(--ease)}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:1px solid var(--line);padding:clamp(16px,2vw,22px);
+  display:flex;flex-direction:column;
+  background:linear-gradient(165deg,rgba(231,221,198,.05),rgba(231,221,198,.015));
+  overflow:hidden;
+}
+.face.back{transform:rotateY(180deg);background:linear-gradient(165deg,rgba(176,66,45,.10),rgba(231,221,198,.02));overflow:auto}
+.face::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border:1px solid rgba(196,154,78,.16);border-radius:50%}
+.c-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.c-tag{font-size:10px;letter-spacing:.2em;color:var(--paper-3);border:1px solid var(--line);padding:3px 7px}
+.c-pin{font-size:12px;letter-spacing:.1em;color:var(--gold-2)}
+.c-zi{flex:1;display:grid;place-items:center}
+.c-zi .big{font-family:var(--serif);font-size:clamp(58px,7vw,84px);line-height:1;color:var(--paper);letter-spacing:.06em}
+.c-zi .small{margin-top:8px;font-family:var(--serif);font-size:16px;letter-spacing:.32em;color:rgba(231,221,198,.6);text-align:center}
+.c-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;font-size:10.5px;letter-spacing:.1em;color:var(--paper-3)}
+.c-foot em{font-style:normal;color:rgba(196,154,78,.85)}
+.b-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.b-top h4{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.1em;color:var(--paper)}
+.b-top span{font-size:10px;letter-spacing:.16em;color:var(--paper-3)}
+.b-q{margin-top:10px;font-family:var(--serif);font-size:12px;line-height:1.95;letter-spacing:.03em;color:var(--gold-2)}
+.b-row{margin-top:10px;font-size:12px;line-height:1.9;color:var(--paper-2)}
+.b-row b{font-size:10.5px;letter-spacing:.16em;color:var(--paper-3);font-weight:400;display:block;margin-bottom:2px}
+.b-use{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.85;color:rgba(212,101,74,.9)}
+.flip-hint{text-align:center;margin-top:14px;font-size:11px;letter-spacing:.18em;color:var(--paper-3);opacity:.8}
+
+/* ================= 连线测试 ================= */
+.quiz{position:relative}
+.quiz-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(18px,2.6vw,26px)}
+.quiz-tip{font-size:12.5px;letter-spacing:.08em;color:var(--paper-3)}
+.quiz-tip b{color:var(--gold-2);font-weight:400}
+.quiz-stat{display:flex;gap:18px;font-size:11px;letter-spacing:.14em;color:var(--paper-3)}
+.quiz-stat b{font-family:var(--serif);color:var(--gold-2);font-weight:400;font-size:14px;margin-left:4px}
+.quiz-wrap{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(48px,9vw,104px);padding:6px 0}
+.quiz-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.q-col{display:flex;flex-direction:column;gap:11px;position:relative;z-index:2}
+.q-item{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 15px;border:1px solid var(--line);
+  background:rgba(231,221,198,.028);
+  font-size:13px;line-height:1.55;letter-spacing:.02em;color:var(--paper-2);
+  text-align:left;transition:border-color .35s,background .35s,color .35s,transform .35s;
+}
+.q-item:hover{border-color:rgba(196,154,78,.4);background:rgba(196,154,78,.06)}
+.q-item .no{font-family:var(--serif);font-size:10.5px;color:var(--paper-3);letter-spacing:.1em;flex:0 0 auto}
+.q-item .txt{flex:1;min-width:0}
+.q-item.is-sel{border-color:var(--gold-2);background:rgba(196,154,78,.13);color:var(--paper);box-shadow:0 0 0 3px rgba(196,154,78,.08)}
+.q-item.is-done{border-color:rgba(196,154,78,.55);background:rgba(196,154,78,.075);color:rgba(231,221,198,.6)}
+.q-item.is-done .mark{opacity:1}
+.q-item.is-bad{border-color:rgba(176,66,45,.8);background:rgba(176,66,45,.14);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.q-item .mark{opacity:0;color:var(--gold-2);font-size:14px;transition:opacity .3s}
+.q-right .q-item{justify-content:center}
+.q-right .q-item .zi{font-family:var(--serif);font-size:22px;letter-spacing:.16em;color:var(--paper)}
+.q-right .q-item.is-sel .zi,.q-right .q-item.is-done .zi{color:var(--gold-2)}
+.q-right .q-item.is-sel{transform:translateX(-2px)}
+.quiz-res{
+  margin-top:clamp(20px,3vw,30px);border:1px solid rgba(196,154,78,.4);background:rgba(196,154,78,.07);
+  padding:clamp(18px,2.6vw,26px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+  opacity:0;max-height:0;overflow:hidden;border-width:0;transition:opacity .6s, max-height .6s, border-width .6s, padding .6s;
+}
+.quiz-res.is-on{opacity:1;max-height:220px;border-width:1px}
+.quiz-res p{font-family:var(--serif);font-size:clamp(14px,1.7vw,17px);line-height:1.9;letter-spacing:.06em;color:var(--gold-2)}
+.quiz-res p span{display:block;margin-top:4px;font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;color:var(--paper-3)}
+.btn-ghost{padding:9px 18px;border:1px solid rgba(196,154,78,.55);font-size:11.5px;letter-spacing:.16em;color:var(--gold-2);transition:background .3s}
+.btn-ghost:hover{background:rgba(196,154,78,.16)}
+
+/* ================= 收束 ================= */
+.coda{text-align:center;padding:clamp(70px,10vw,130px) 0 clamp(50px,7vw,90px)}
+.coda .zi-c{font-family:var(--serif);font-size:clamp(72px,12vw,120px);line-height:1;color:var(--paper);letter-spacing:.1em;opacity:.9}
+.coda p{margin:clamp(18px,3vw,30px) auto 0;max-width:32em;font-size:clamp(13.5px,1.3vw,15px);line-height:2.3;color:var(--paper-2)}
+.coda .sig{margin-top:clamp(24px,4vw,40px);font-family:var(--serif);font-size:12px;letter-spacing:.3em;color:var(--paper-3)}
+
+footer{border-top:1px solid var(--line);padding:clamp(28px,4vw,44px) 0 clamp(34px,5vw,54px);position:relative;z-index:1}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;font-size:11.5px;line-height:2.1;color:var(--paper-3)}
+.foot-grid b{display:block;font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:var(--paper-2);font-weight:400;margin-bottom:6px}
+.foot-note{text-align:right}
+
+/* ================= 响应式 ================= */
+/* ============ 演变档案 ============ */
+.era-meta{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:16px 0 6px;padding:12px 15px;border:1px solid var(--line);border-left:2px solid rgba(196,154,78,.5);background:rgba(196,154,78,.04);font-size:12px;line-height:1.8}
+.era-meta dt{font-family:var(--serif);font-size:10.5px;letter-spacing:.16em;color:var(--gold);padding-top:3px;white-space:nowrap}
+.era-meta dd{color:var(--paper-2)}
+.era-meta dd .sx{letter-spacing:.1em;color:var(--gold-2);font-size:12px}
+/* ============ 部件迁移 ============ */
+.mx{margin-top:clamp(26px,4vw,46px)}
+.mx-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:12px}
+.mx-title{font-family:var(--serif);font-size:15.5px;letter-spacing:.1em;color:var(--paper)}
+.mx-sub{font-size:11px;letter-spacing:.08em;color:var(--paper-3)}
+.mx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mx-table{width:100%;min-width:700px;border-collapse:collapse;font-size:12px;line-height:1.7}
+.mx-table th,.mx-table td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left}
+.mx-table thead th{font-family:var(--serif);font-weight:400;font-size:11.5px;letter-spacing:.08em;color:var(--gold-2);background:rgba(196,154,78,.06);white-space:nowrap}
+.mx-table tbody th{font-family:var(--serif);font-weight:400;font-size:13px;color:var(--paper);white-space:nowrap}
+.mx-table tbody th span{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.1em;color:var(--paper-3);margin-top:2px}
+.mx-table td{color:var(--paper-2)}
+.mx-table td .mk{display:block;font-family:var(--serif);font-size:15px;color:var(--gold);letter-spacing:.08em;margin-bottom:1px}
+.mx-table td.is-gone{color:rgba(139,129,107,.7)}
+.mx-table tr:hover td,.mx-table tr:hover th{background:rgba(196,154,78,.035)}
+/* ============ 分组 ============ */
+.fgroup{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(14px,2vw,20px)}
+.fg{padding:6px 13px;border:1px solid var(--line-2);font-size:11.5px;letter-spacing:.08em;color:var(--paper-2);transition:.3s}
+.fg:hover{border-color:rgba(196,154,78,.55);color:var(--gold-2)}
+.fg.is-on{border-color:rgba(196,154,78,.7);background:rgba(196,154,78,.12);color:var(--gold-2)}
+.card.is-hide{display:none}
+/* ============ 义的出走 ============ */
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.step{border:1px solid var(--line);background:rgba(231,221,198,.03);padding:14px 15px}
+.step .no{font-family:var(--serif);font-size:10px;letter-spacing:.16em;color:var(--gold)}
+.step h4{font-family:var(--serif);font-weight:400;font-size:16px;letter-spacing:.08em;margin:4px 0 6px;color:var(--paper)}
+.step p{font-size:11.5px;line-height:1.85;color:var(--paper-2)}
+.step .eg{margin-top:8px;font-family:var(--serif);font-size:12px;line-height:1.8;color:var(--gold-2)}
+.step .tie{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:10.5px;letter-spacing:.06em;color:var(--paper-3)}
+.sense-note{margin-top:16px;font-size:12px;line-height:2;color:var(--paper-2);max-width:62em}
+.sense-note b{color:var(--gold-2);font-weight:400}
+/* ============ 成语 ============ */
+.idioms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,16px)}
+.idm{border:1px solid var(--line);padding:clamp(14px,1.8vw,20px);background:linear-gradient(160deg,rgba(176,66,45,.06),rgba(231,221,198,.02))}
+.idm h4{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.12em;color:var(--paper)}
+.idm .src{margin-top:3px;font-size:10px;letter-spacing:.12em;color:var(--paper-3)}
+.idm .mean{margin-top:9px;font-size:12.5px;line-height:1.95;color:var(--paper-2)}
+.idm .mean em{font-style:normal;color:var(--gold-2)}
+.idm .q{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-family:var(--serif);font-size:11.5px;line-height:1.85;color:rgba(231,221,198,.8)}
+@media (max-width:1000px){
+  .idioms{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-grid{grid-template-columns:1fr;gap:clamp(20px,5vw,36px)}
+  .hero-art{order:-1;align-self:center}
+  .art-frame{max-width:min(58vw,300px)}
+  .hero{min-height:auto;padding-top:clamp(28px,6vh,60px)}
+  .stage{grid-template-columns:1fr}
+  .glyph-col{position:relative;top:0;max-width:min(72vw,380px);margin:0 auto}
+  .anat-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .origin-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-note{text-align:left}
+}
+@media (max-width:560px){
+  .tl-track{height:64px}
+  .tl-base,.tl-fill{top:30px}
+  .tl-knob{top:23.5px}
+  .tl-node{height:64px;grid-template-rows:22px 16px auto}
+  .tl-node .nm{font-size:11px;letter-spacing:.04em}
+  .tl-node .dot{width:8px;height:8px}
+  .tl-node .yr{display:none}
+  .tl-hint{display:none}
+  .tl-ctrl{gap:6px}
+  .tl-btn{padding:6px 10px;font-size:11px}
+}
+@media (max-width:640px){
+  .card{height:262px}
+  .c-zi .big{font-size:52px}
+  .c-zi .small{font-size:14px}
+  .idioms{grid-template-columns:1fr}
+  .chain{grid-template-columns:1fr}
+  .nav-links{gap:12px;font-size:11px}
+  .nav-brand span:not(.nav-seal){display:none}
+  .hero-title .side{display:none}
+  .cards{grid-template-columns:1fr}
+  .card{height:300px}
+  .quiz-wrap{gap:34px}
+  .q-item{padding:11px 11px;font-size:11.5px;gap:8px}
+  .q-right .q-item .zi{font-size:18px}
+  .quiz-tip{font-size:11.5px}
+  .glyph-col{max-width:82vw}
+  .scroll-cue{display:none}
+  .sec{padding:56px 0}
+  .stats{grid-template-columns:1fr}
+}
+@media (max-width:380px){
+  .quiz-wrap{gap:20px}
+  .q-item .no{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header class="nav">
+  <div class="nav-brand">
+    <span class="nav-seal">車</span>
+    <span>舆轮之总名</span>
+  </div>
+  <nav class="nav-links">
+    <a href="#origin">源起</a>
+    <a href="#timeline">六变</a>
+    <a href="#anatomy">车身</a>
+    <a href="#words">车部</a>
+    <a href="#sense">义项</a>
+    <a href="#idiom">成语</a>
+    <a href="#quiz">自测</a>
+  </nav>
+</header>
+
+<!-- ================= 封面 ================= -->
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><i></i><span>汉字源流 · 车部</span></p>
+      <h1 class="hero-title">
+        <span class="zi">车</span>
+        <span class="side">象形<br>部首<br>六书</span>
+      </h1>
+      <p class="lede">
+        甲骨文里的「车」画的就是一辆车：<b>两轮</b>、<b>一舆</b>、<b>一轴</b>、<b>一辕</b>。
+        今天它四画。中间省掉了什么，下面六格。
+      </p>
+      <div class="meta-row">
+        <span class="meta"><b>四百余</b>甲骨写法</span>
+        <span class="meta"><b>七</b>楷书笔画</span>
+        <span class="meta"><b>四</b>简体笔画</span>
+        <span class="meta">古音读<b>居</b></span>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="art-frame">
+        <div class="plate">
+          <svg class="glyph-svg" viewBox="0 0 400 400" role="img" aria-label="甲骨文车字摹写">
+            <g stroke="#e7ddc6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M50 208 L350 208"/>
+              <circle cx="108" cy="208" r="58"/>
+              <path d="M108 150 L108 266"/>
+              <circle cx="292" cy="208" r="58"/>
+              <path d="M292 150 L292 266"/>
+              <path d="M156 164 L244 164 L244 252 L156 252 Z"/>
+              <path d="M200 164 L200 82"/>
+              <path d="M148 78 L252 78"/>
+              <path d="M166 78 q-7 16 0 26"/>
+              <path d="M234 78 q7 16 0 26"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="art-cap">商 · 甲骨文「车」<br>四百余形，此为其一</p>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>向下</span><span class="bar"></span></div>
+</section>
+
+<!-- ================= 源起 ================= -->
+<section class="sec" id="origin">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">壹</span>
+      <div class="sec-title">
+        <h2>舆轮之总名</h2>
+        <p>甲骨文画的就是一辆车</p>
+      </div>
+    </div>
+
+    <div class="origin-grid">
+      <div class="origin-text reveal">
+        <p>车是象形字。商人刻「车」，画的就是一辆车：中间是舆，两侧是轮，一轴横贯，一辕前出，辕端的衡上缚着轭，轭卡在马颈上。</p>
+        <p>甲骨文里的「车」没有固定写法。学者统计，四百余种字形，繁者连辖、軎都刻得清楚，简者只留一轴两轮。周代金文一度更繁复，西周中期之后又渐渐省去辕、衡、轭，只存一轮一舆——<b>车子越造越精，字形反而越写越简</b>。</p>
+        <p>小篆的「车」已难看出车形，许慎只留下一句定义：舆轮之总名。段玉裁补了一句：这个篆文要「横视」才看得出车形。</p>
+      </div>
+
+      <div class="reveal">
+        <div class="quote-block">
+          <p class="q">車，輿輪之總名也。<br>夏后時奚仲所造。象形。</p>
+          <p class="src">《说文解字 · 卷十四 · 車部》</p>
+          <p class="note">段注：「倉頡之制字，但象其一輿、㒳輪、一軸……此篆橫視之乃得。」<br>「㒳」即「兩」。一舆、两轮、一轴，是「车」字最小的结构；《说文》立五百四十部，车部居其一。</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>400+</b><span>甲骨「车」字形</span></div>
+          <div class="stat"><b>jū</b><span>汉以前读音</span></div>
+          <div class="stat"><b>30</b><span>一轮之辐（《老子》）</span></div>
+          <div class="stat"><b>象形</b><span>六书归类</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 时间轴 ================= -->
+<section class="sec" id="timeline">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">贰</span>
+      <div class="sec-title">
+        <h2>字形六变</h2>
+        <p>六种写法，一路省下来</p>
+      </div>
+    </div>
+
+    <div class="tl reveal">
+      <div class="tl-head">
+        <span class="tl-k">字形时间轴 · 六变</span>
+        <span class="tl-hint">拖动滑钮，或点形体名；也可用左右方向键</span>
+      </div>
+      <div class="tl-track" id="tlTrack" tabindex="0" role="slider" aria-label="车字字形演变时间轴" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
+        <span class="tl-base"></span>
+        <span class="tl-fill" id="tlFill"></span>
+        <button class="tl-node is-on" data-era="jia" style="left:0%" role="tab" aria-selected="true">
+          <span class="nm">甲骨</span><span class="dot"></span><span class="yr">前 1300</span>
+        </button>
+        <button class="tl-node" data-era="jin" style="left:16.6667%" role="tab" aria-selected="false">
+          <span class="nm">金文</span><span class="dot"></span><span class="yr">前 1046</span>
+        </button>
+        <button class="tl-node" data-era="zhuan" style="left:33.3333%" role="tab" aria-selected="false">
+          <span class="nm">小篆</span><span class="dot"></span><span class="yr">前 221</span>
+        </button>
+        <button class="tl-node" data-era="li" style="left:50%" role="tab" aria-selected="false">
+          <span class="nm">隶书</span><span class="dot"></span><span class="yr">前 202</span>
+        </button>
+        <button class="tl-node" data-era="kai" style="left:66.6667%" role="tab" aria-selected="false">
+          <span class="nm">楷书</span><span class="dot"></span><span class="yr">3 世纪</span>
+        </button>
+        <button class="tl-node" data-era="jian" style="left:83.3333%" role="tab" aria-selected="false">
+          <span class="nm">简体</span><span class="dot"></span><span class="yr">1956</span>
+        </button>
+        <span class="tl-knob" id="tlKnob" aria-hidden="true"><b></b></span>
+      </div>
+      <div class="tl-ctrl">
+        <button class="tl-btn" id="tlPrev">← 上一形</button>
+        <button class="tl-btn is-play" id="tlAuto">▶ 从头演一遍</button>
+        <button class="tl-btn" id="tlNext">下一形 →</button>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="glyph-col reveal">
+        <div class="glyph-frame">
+          <span class="tian"></span>
+
+          <!-- 甲骨 -->
+          <div class="glyph-pane is-on" data-pane="jia">
+            <svg viewBox="0 0 400 400" role="img" aria-label="甲骨文车字摹写">
+              <g stroke="#e7ddc6" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".95">
+                <path d="M50 208 L350 208"/>
+                <circle cx="108" cy="208" r="58"/>
+                <path d="M108 150 L108 266"/>
+                <circle cx="292" cy="208" r="58"/>
+                <path d="M292 150 L292 266"/>
+                <path d="M156 164 L244 164 L244 252 L156 252 Z"/>
+                <path d="M200 164 L200 82"/>
+                <path d="M148 78 L252 78"/>
+                <path d="M166 78 q-7 16 0 26"/>
+                <path d="M234 78 q7 16 0 26"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 金文 -->
+          <div class="glyph-pane" data-pane="jin">
+            <svg viewBox="0 0 400 400" role="img" aria-label="金文车字摹写">
+              <defs>
+                <linearGradient id="goldStroke" gradientUnits="userSpaceOnUse" x1="60" y1="40" x2="340" y2="320">
+                  <stop offset="0" stop-color="#e6ca88"/>
+                  <stop offset=".5" stop-color="#c49b4f"/>
+                  <stop offset="1" stop-color="#8d6c31"/>
+                </linearGradient>
+              </defs>
+              <g stroke="url(#goldStroke)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="98" cy="222" r="68" stroke-width="13"/>
+                <path d="M30 222 L166 222" stroke-width="8"/>
+                <path d="M50 174 L146 270" stroke-width="8"/>
+                <path d="M50 270 L146 174" stroke-width="8"/>
+                <circle cx="302" cy="222" r="68" stroke-width="13"/>
+                <path d="M234 222 L370 222" stroke-width="8"/>
+                <path d="M254 174 L350 270" stroke-width="8"/>
+                <path d="M254 270 L350 174" stroke-width="8"/>
+                <rect x="154" y="176" width="92" height="92" rx="9" stroke-width="11"/>
+                <path d="M154 208 L246 208" stroke-width="6"/>
+                <path d="M200 176 L200 78" stroke-width="12"/>
+                <path d="M136 74 L264 74" stroke-width="11"/>
+                <path d="M136 64 L136 84" stroke-width="9"/>
+                <path d="M264 64 L264 84" stroke-width="9"/>
+                <path d="M164 76 Q156 94 164 108" stroke-width="8"/>
+                <path d="M236 76 Q244 94 236 108" stroke-width="8"/>
+                <path d="M164 108 Q172 116 166 122" stroke-width="7"/>
+                <path d="M236 108 Q228 116 234 122" stroke-width="7"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 小篆 -->
+          <div class="glyph-pane" data-pane="zhuan">
+            <div class="zhuan-wrap" id="zhuanWrap">
+              <svg viewBox="0 0 400 400" role="img" aria-label="小篆车字摹写">
+                <g stroke="#dfe3d6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                  <path d="M100 96 Q200 88 300 96"/>
+                  <path d="M100 300 Q200 308 300 300"/>
+                  <path d="M200 56 L200 352"/>
+                  <rect x="134" y="134" width="132" height="132" rx="28"/>
+                  <path d="M134 200 L266 200"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 隶书 -->
+          <div class="glyph-pane" data-pane="li">
+            <svg viewBox="0 0 400 400" role="img" aria-label="隶书车字摹写">
+              <g fill="#d5c5a3" stroke="#d5c5a3" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="round">
+                <path d="M110 106 C160 98 240 96 294 100 L292 115 C240 111 160 113 108 121 Z"/>
+                <path d="M148 136 C182 131 220 131 252 136 L251 149 C220 145 182 145 147 149 Z"/>
+                <path d="M148 194 C182 190 220 190 252 195 L251 207 C220 203 182 203 147 208 Z"/>
+                <path d="M148 278 C182 274 220 274 252 278 L251 291 C220 287 182 287 147 291 Z"/>
+                <path d="M110 290 C160 285 240 283 294 287 L292 302 C240 298 160 300 108 306 Z"/>
+                <path d="M151 143 C147 200 147 246 151 287" stroke-width="8" fill="none"/>
+                <path d="M249 143 C253 200 253 246 249 287" stroke-width="8" fill="none"/>
+                <path d="M200 80 C203 160 202 250 200 336" stroke-width="9" fill="none"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 楷书 -->
+          <div class="glyph-pane" data-pane="kai">
+            <span class="zi-kai">車</span>
+          </div>
+
+          <!-- 简体 -->
+          <div class="glyph-pane" data-pane="jian">
+            <span class="zi-jian">车</span>
+          </div>
+        </div>
+
+        <div class="glyph-cap">
+          <span id="glyphCap">商 · 甲骨文 · 摹写</span>
+          <em id="glyphIdx">01 / 06</em>
+        </div>
+        <button class="rot-btn" id="rotBtn" hidden>↻ 横过来看<span style="opacity:.6">（段注：横视乃得）</span></button>
+      </div>
+
+      <div class="text-col reveal" id="textCol">
+        <dl class="era-meta" id="eraMeta">
+          <dt>材料</dt><dd id="emMat"></dd>
+          <dt>工具</dt><dd id="emTool"></dd>
+          <dt>为何而变</dt><dd id="emWhy"></dd>
+          <dt>象形度</dt><dd><span class="sx" id="emSx"></span></dd>
+        </dl>
+        <!-- 甲骨 -->
+        <article class="era-article is-on" data-era="jia">
+          <div class="era-kicker"><span class="dot"></span><span>约前 1300 — 前 1046</span><span>｜龟甲 · 兽骨</span></div>
+          <h3 class="era-h">甲骨文<span>象形之初</span></h3>
+          <p class="era-body">俯视取象。两轮在侧，舆居中央，轴横贯左右，辕自舆前伸出，辕端横衡，衡下双轭，以备驾马。繁者连軎、辖都刻出，简者只留一轴两轮——四百余种写法，几乎没有两个完全相同的「车」。</p>
+          <div class="era-quote">
+            <span class="mark">「</span>
+            <p>車，輿輪之總名也。夏后時奚仲所造。象形。<span>《说文解字 · 車部》</span></p>
+          </div>
+        </article>
+
+        <!-- 金文 -->
+        <article class="era-article" data-era="jin">
+          <div class="era-kicker"><span class="dot"></span><span>前 1046 — 前 221</span><span>｜青铜器铭文</span></div>
+          <h3 class="era-h">金文<span>由繁趋简</span></h3>
+          <p class="era-body">轮径加大，辐条一一可数；舆、辕、衡、轭铸得沉稳厚重。西周中期以后，铭文中出现了省去辕、衡、轭、辖的简式，只留一舆一轮——这一简式成为春秋战国的主流写法，也定下了此后两千年的骨架。</p>
+          <div class="era-quote">
+            <span class="mark">「</span>
+            <p>元戎十乘，以先启行。<span>《诗经 · 小雅 · 六月》</span></p>
+          </div>
+        </article>
+
+        <!-- 小篆 -->
+        <article class="era-article" data-era="zhuan">
+          <div class="era-kicker"><span class="dot"></span><span>前 221 · 秦</span><span>｜刻石 · 诏版</span></div>
+          <h3 class="era-h">小篆<span>横视乃得</span></h3>
+          <p class="era-body">秦统一文字，线条被整理成匀圆等粗的「铁线」：上横为衡，中框为舆，下横为轴，一竖贯通上下。轮的圆形被拉成方框，车形于是藏了起来。段玉裁说得明白——「此篆横视之乃得」：把它转九十度，两根横画才重新成为两只轮子。</p>
+          <div class="era-quote">
+            <span class="mark">「</span>
+            <p>此篆橫視之乃得。<span>段玉裁《说文解字注》</span></p>
+          </div>
+        </article>
+
+        <!-- 隶书 -->
+        <article class="era-article" data-era="li">
+          <div class="era-kicker"><span class="dot"></span><span>前 202 — 220 · 汉</span><span>｜简牍 · 碑刻</span></div>
+          <h3 class="era-h">隶书<span>化圆为方</span></h3>
+          <p class="era-body">隶变是「车」字的分水岭。圆转的弧线被拉直、切断，成为横平竖直的笔画；蚕头燕尾的波磔，让书写有了节奏。象形的车在这里彻底退场，「車」作为一个符号定了型——古文字与今文字，就此分手。</p>
+          <div class="era-quote">
+            <span class="mark">「</span>
+            <p>古者曰車，聲如居，言行所以居人也。<span>《释名 · 释车》（「车」古音读 jū）</span></p>
+          </div>
+        </article>
+
+        <!-- 楷书 -->
+        <article class="era-article" data-era="kai">
+          <div class="era-kicker"><span class="dot"></span><span>3 世纪以后</span><span>｜纸 · 碑 · 印刷</span></div>
+          <h3 class="era-h">楷书<span>立为部首</span></h3>
+          <p class="era-body">楷书承隶书而更端正：上横、中「日」、下横，一竖贯通，七画。字形与今日繁体全同。「車」从此成为《说文》五百四十部首之一——凡从车之字，皆以车为义符，车部由此统摄起一大族字。</p>
+          <div class="era-quote">
+            <span class="mark">「</span>
+            <p>凡車之屬皆从車。<span>《说文解字 · 車部》</span></p>
+          </div>
+        </article>
+
+        <!-- 简体 -->
+        <article class="era-article" data-era="jian">
+          <div class="era-kicker"><span class="dot"></span><span>1956 年以后</span><span>｜印刷 · 屏幕</span></div>
+          <h3 class="era-h">简体「车」<span>草书楷化</span></h3>
+          <p class="era-body">简化字「车」不是新造，而是把草书里的连笔与省形「楷化」：一轮之形化作一横与一撇折，剩下一竖贯穿其间。四画，好写好认；三千年前那辆双轮战车，从此只余一个轮子的影子。</p>
+          <div class="era-quote">
+            <span class="mark">「</span>
+            <p>車，輿輪之總名也。<span>三千年后，定义未变</span></p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="mx reveal">
+      <div class="mx-head">
+        <span class="mx-title">四个部件，六个字形，一路丢在哪儿</span>
+        <span class="mx-sub">横着读是同一个部件在六种字形里的样子</span>
+      </div>
+      <div class="mx-scroll">
+        <table class="mx-table">
+          <thead>
+            <tr><th>部件</th><th>甲骨</th><th>金文</th><th>小篆</th><th>隶书</th><th>楷书</th><th>简体</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>轮<span>两只圆轮</span></th>
+              <td><span class="mk">◯ ◯</span>两轮并立，轮内十字记辐</td>
+              <td><span class="mk">◎ ◎</span>轮径加大，辐条一一可数</td>
+              <td><span class="mk">二横</span>圆被拉成横，横视才见轮</td>
+              <td><span class="mk">二横</span>上横与下横，各是一轮</td>
+              <td><span class="mk">二横</span>上下两横，仍是两轮</td>
+              <td><span class="mk">二横</span>上横、下横各占一画，是两轮的残影</td>
+            </tr>
+            <tr>
+              <th>舆<span>车厢</span></th>
+              <td><span class="mk">囗</span>方框，内可加一横作栏</td>
+              <td><span class="mk">囗</span>方框加内饰，厚重</td>
+              <td><span class="mk">囗</span>中框，四角转圆</td>
+              <td><span class="mk">日</span>框内一横，作「日」形</td>
+              <td><span class="mk">日</span>定型为「日」</td>
+              <td><span class="mk">𠃍</span>撇折一笔，是车厢的残余</td>
+            </tr>
+            <tr>
+              <th>轴<span>贯轮之木</span></th>
+              <td><span class="mk">─</span>横贯两轮的长横</td>
+              <td><span class="mk">─</span>仍横贯，两端出轮</td>
+              <td><span class="mk">丨</span>竖贯上下，横视则横</td>
+              <td><span class="mk">丨</span>一竖到底</td>
+              <td><span class="mk">丨</span>一竖到底，七画之一</td>
+              <td><span class="mk">丨</span>唯一贯穿到底的一笔</td>
+            </tr>
+            <tr>
+              <th>辕<span>驾车之木</span></th>
+              <td><span class="mk">┬</span>自舆前伸，端有衡轭</td>
+              <td><span class="mk">┬</span>同上，铸得粗壮</td>
+              <td><span class="mk">丨</span>仅上端出头示意</td>
+              <td class="is-gone"><span class="mk">—</span>省去，不再保留</td>
+              <td class="is-gone"><span class="mk">—</span>无</td>
+              <td class="is-gone"><span class="mk">—</span>无</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="anat-note" style="margin-top:clamp(20px,3vw,32px)">注：表中「部件位置」为据《甲骨文编》《金文编》与《说文》篆形作出的结构对应，用于说明演变，非逐字摹写；古文字形本身异体极多，一形之内常有余省。</p>
+  </div>
+</section>
+
+<!-- ================= 车体 ================= -->
+<section class="sec" id="anatomy">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">叁</span>
+      <div class="sec-title">
+        <h2>一车之身</h2>
+        <p>点圆点，看这个部件后来成了什么词</p>
+      </div>
+    </div>
+
+    <div class="anat-grid">
+      <div class="reveal">
+        <div class="anat-stage" id="anatStage">
+          <svg class="anat-svg" viewBox="0 0 600 520" role="img" aria-label="古代双轮车俯视结构示意">
+            <g class="p" data-k="lun">
+              <circle cx="110" cy="300" r="88"/>
+              <circle cx="490" cy="300" r="88"/>
+            </g>
+            <g class="p" data-k="fu">
+              <path d="M28.7 266.3 L191.3 333.7"/>
+              <path d="M47.8 237.8 L172.2 362.2"/>
+              <path d="M76.3 218.7 L143.7 381.3"/>
+              <path d="M110 212 L110 388"/>
+              <path d="M408.7 266.3 L571.3 333.7"/>
+              <path d="M427.8 237.8 L552.2 362.2"/>
+              <path d="M456.3 218.7 L523.7 381.3"/>
+              <path d="M490 212 L490 388"/>
+            </g>
+            <g class="p" data-k="gu">
+              <circle cx="110" cy="300" r="14"/>
+              <circle cx="490" cy="300" r="14"/>
+            </g>
+            <g class="p" data-k="zhou">
+              <path d="M110 300 L490 300"/>
+              <path d="M96 288 L96 312"/>
+              <path d="M504 288 L504 312"/>
+            </g>
+            <g class="p yu" data-k="yu">
+              <rect x="240" y="190" width="120" height="110"/>
+              <rect x="252" y="202" width="96" height="86" stroke-width="1.2" opacity=".8"/>
+              <path d="M252 240 L348 240" stroke-width="1.2" opacity=".6"/>
+            </g>
+            <g class="p" data-k="yuan">
+              <path d="M292 190 L292 58"/>
+              <path d="M308 190 L308 58"/>
+            </g>
+            <g class="p" data-k="heng">
+              <path d="M236 58 L364 58"/>
+              <path d="M236 50 L236 66"/>
+              <path d="M364 50 L364 66"/>
+            </g>
+            <g class="p" data-k="e">
+              <path d="M250 58 Q244 42 250 30 Q256 18 266 16"/>
+              <path d="M250 58 Q256 42 250 30 Q244 18 234 16"/>
+              <path d="M350 58 Q344 42 350 30 Q356 18 366 16"/>
+              <path d="M350 58 Q356 42 350 30 Q344 18 334 16"/>
+            </g>
+          </svg>
+
+          <button class="hs" data-k="heng" style="left:50%;top:11.2%" aria-label="衡" data-name="衡"><i></i></button>
+          <button class="hs" data-k="e" style="left:41.6%;top:11.2%" aria-label="轭" data-name="轭"><i></i></button>
+          <button class="hs" data-k="yuan" style="left:50%;top:28.8%" aria-label="辕" data-name="辕"><i></i></button>
+          <button class="hs" data-k="yu" style="left:50%;top:49%" aria-label="舆" data-name="舆"><i></i></button>
+          <button class="hs" data-k="zhou" style="left:62.6%;top:57.7%" aria-label="轴" data-name="轴"><i></i></button>
+          <button class="hs" data-k="gu" style="left:81.6%;top:57.7%" aria-label="毂" data-name="毂"><i></i></button>
+          <button class="hs" data-k="lun" style="left:81.6%;top:74.2%" aria-label="轮" data-name="轮"><i></i></button>
+          <button class="hs" data-k="fu" style="left:86.8%;top:51.7%" aria-label="辐" data-name="辐"><i></i></button>
+        </div>
+        <p class="anat-note">俯视示意 · 双轮一舆，轴贯其中，辕前出而衡横于端</p>
+      </div>
+
+      <div class="reveal">
+        <div class="anat-info">
+          <div class="ai-idx" id="aiIdx">01 / 08 · 部件</div>
+          <div class="ai-name">
+            <h3 id="aiName">衡</h3>
+            <span class="ai-py" id="aiPy">héng</span>
+          </div>
+          <p class="ai-desc" id="aiDesc"></p>
+          <p class="ai-quote" id="aiQuote"></p>
+          <div class="ai-foot">相关字：<b id="aiRel"></b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 车部字 ================= -->
+<section class="sec" id="words">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">肆</span>
+      <div class="sec-title">
+        <h2>车部十二字</h2>
+        <p>按位置分三组：车上之物、车所为、车所喻</p>
+      </div>
+    </div>
+
+    <div class="words-meta reveal">
+      <span>十二字皆从车：<b>车</b>为形符，义类相同，引申各异</span>
+      <span class="cw-count">已翻开 <b id="cardDone">0</b> / 12 张</span>
+    </div>
+
+    <div class="fgroup reveal" id="fgroup">
+      <button class="fg is-on" data-g="all">全部 · 12</button>
+      <button class="fg" data-g="part">车上之物 · 6</button>
+      <button class="fg" data-g="act">车之所为 · 3</button>
+      <button class="fg" data-g="ext">车之所喻 · 3</button>
+    </div>
+
+    <div class="cards reveal">
+      <div class="card" data-k="lun" data-g="part" tabindex="0" role="button" aria-label="轮，点击翻面">
+        <div class="card-inner">
+          <div class="face">
+            <div class="c-top"><span class="c-tag">形声 · 从车</span><span class="c-pin">lún</span></div>
+            <div class="c-zi"><span class="big">輪</span><span class="small">轮</span></div>
+            <div class="c-foot"><span>仑声 · 车轮</span><em>车轮</em></div>
+          </div>
+          <div class="face back">
+            <div class="b-top"><h4>轮 · 輪</h4><span>lún</span></div>
+            <p class="b-q">「有輻曰輪，無輻曰輇。」<br>——《说文解字》</p>
+            <div class="b-row"><b>本义</b>车轮。外圈曰辋（牙），中为毂，辐居其间。</div>
+            <div class="b-row"><b>引申</b>轮转、轮回、轮廓、一轮明月。</div>
+            <p class="b-use">用例：美轮美奂——《礼记》「美哉轮焉」，轮谓高大。</p>
+          </div>
+        </div>
+      </div>
+      <div class="card" data-k="fu" data-g="part" tabindex="0" role="button" aria-label="辐，点击翻面">
+        <div class="card-inner">
+          <div class="face">
+            <div class="c-top"><span class="c-tag">形声 · 从车</span><span class="c-pin">fú</span></div>
+            <div class="c-zi"><span class="big">輻</span><span class="small">辐</span></div>
+            <div class="c-foot"><span>畐声 · 辐条</span><em>轮中木条</em></div>
+          </div>
+          <div class="face back">
+            <div class="b-top"><h4>辐 · 輻</h4><span>fú</span></div>
+            <p class="b-q">「輻，輪轑也。」<br>——《说文解字》</p>
+            <div class="b-row"><b>本义</b>车轮的辐条：一端张于辋，一端凑于毂。</div>
+            <div class="b-row"><b>引申</b>辐射、辐辏——如辐之凑毂，众物归聚。</div>
+            <p class="b-use">用例：《老子》「三十辐共一毂」；四方辐辏。</p>
+          </div>
+        </div>
+      </div>
+      <div class="card" data-k="gu" data-g="part" tabindex="0" role="button" aria-label="毂，点击翻面">
+        <div class="card-inner">
+          <div class="face">
+            <div class="c-top"><span class="c-tag">形声 · 从车</span><span class="c-pin">gǔ</span></div>
+            <div class="c-zi"><span class="big">轂</span><span class="small">毂</span></div>
+            <div class="c-foot"><span>从车 · 毂心</span><em>辐所凑处</em></div>
+          </div>
+          <div class="face back">
+            <div class="b-top"><h4>毂 · 轂</h4><span>gǔ</span></div>
+            <p class="b-q">「轂，輻所湊也。」<br>——《说文解字》</p>
+            <div class="b-row"><b>本义</b>车轮中心的圆木，辐条所凑，中空以容轴。</div>
+            <div class="b-row"><b>引申</b>由「中心」引申为枢要：枢纽、中枢。</div>
+            <p class="b-use">用例：《老子》「三十辐共一毂，当其无，有车之用」。</p>
+          </div>
+        </div>
+      </div>
+      <div class="card" data-k="zhou" data-g="part" tabindex="0" role="button" aria-label="轴，点击翻面">
+        <div class="card-inner">
+          <div class="face">
+            <div class="c-top"><span class="c-tag">形声 · 从车</span><span class="c-pin">zhóu</span></div>
+            <div class="c-zi"><span class="big">軸</span><span class="small">轴</span></div>
+            <div class="c-foot"><span>由声 · 持轮</span><em>贯轮而转</em></div>
+          </div>
+          <div class="face back">
+            <div class="b-top"><h4>轴 · 軸</h4><span>zhóu</span></div>
+            <p class="b-q">「軸，持輪也。」<br>——《说文解字》</p>
+            <div class="b-row"><b>本义</b>横贯两轮、承舆而转的长木；两端加軎、辖以防轮脱。</div>
+            <div class="b-row"><b>引申</b>轴心、中枢、卷轴、画轴。</div>
+            <p class="b-use">用例：卷轴、轴心；古语「当轴」喻居要位、掌权柄。</p>
+          </div>
+        </div>
+      </div>
+      <div class="card" data-k="yuan" data-g="part" tabindex="0" role="button" aria-label="辕，点击翻面">
+        <div class="card-inner">
+          <div class="face">
+            <div class="c-top"><span class="c-tag">形声 · 从车</span><span class="c-pin">yuán</span></div>
+            <div class="c-zi"><span class="big">轅</span><span class="small">辕</span></div>
+            <div class="c-foot"><span>袁声 · 驾车木</span><em>车前长木</em></div>
+          </div>
+          <div class="face back">
+            <div class="b-top"><h4>辕 · 轅</h4><span>yuán</span></div>
+            <p class="b-q">「轅，輈也。」<br>——《说文解字》</p>
+            <div class="b-row"><b>本义</b>车前驾牲畜的长木；单辕者亦曰辀。</div>
+            <div class="b-row"><b>引申</b>辕门（以车为藩）、行辕、轩辕。</div>
+            <p class="b-use">用例：南辕北辙（《战国策·魏策四》），喻方向相反。</p>
+          </div>
+        </div>
+      </div>
+      <div class="card" data-k="yu" data-g="part" tabindex="0" role="button" aria-label="舆，点击翻面">
+        <div class="card-inner">
+          <div class="face">
+            <div class="c-top"><span class="c-tag">形声 · 从车</span><span class="c-pin">yú</span></div>
+            <div class="c-zi"><span class="big">輿</span><span class="small">舆</span></div>
+            <div class="c-foot"><span>舁声 · 车厢</span><em>人所居处</em></div>
+          </div>
+          <div class="face back">
+            <div class="b-top"><h4>舆 · 輿</h4><span>yú</span></div>
+            <p class="b-q">「輿，車輿也。」<br>——《说文解字》</p>
+            <div class="b-row"><b>本义</b>车厢，人所居处；载人载物皆在其中。</div>
+            <div class="b-row"><b>引申</b>由承载引申：地舆、舆图、舆情。</div>
+            <p class="b-use">用例：《老子》「雖有舟輿，無所乘之」。</p>
+          </div>
+        </div>
+      </div>
+      <div class="card" data-k="zhuan" data-g="act" tabindex="0" role="button" aria-label="转，点击翻面">
+        <div class="card-inner">
+          <div class="face">
+            <div class="c-top"><span class="c-tag">形声 · 从车</span><span class="c-pin">zhuǎn</span></div>
+            <div class="c-zi"><span class="big">轉</span><span class="small">转</span></div>
+            <div class="c-foot"><span>专声 · 回旋</span><em>车运回旋</em></div>
+          </div>
+          <div class="face back">
+            <div class="b-top"><h4>转 · 轉</h4><span>zhuǎn</span></div>
+            <p class="b-q">「轉，運也。」<br>——《说文解字》</p>
+            <div class="b-row"><b>本义</b>车运而行，回旋周转。</div>
+            <div class="b-row"><b>引申</b>转变、转达、转弯、转瞬、转身。</div>
+            <p class="b-use">用例：转危为安、扭转乾坤、峰回路转。</p>
+          </div>
+        </div>
+      </div>
+      <div class="card" data-k="zai" data-g="act" tabindex="0" role="button" aria-label="载，点击翻面">
+        <div class="card-inner">
+          <div class="face">
+            <div class="c-top"><span class="c-tag">形声 · 从车</span><span class="c-pin">zài</span></div>
+            <div class="c-zi"><span class="big">載</span><span class="small">载</span></div>
+            <div class="c-foot"><span>从车 · 装载</span><em>载人载物</em></div>
+          </div>
+          <div class="face back">
+            <div class="b-top"><h4>载 · 載</h4><span>zài</span></div>
+            <p class="b-q">「載，乘也。」<br>——《说文解字》</p>
+            <div class="b-row"><b>本义</b>装载、乘坐；一车所容亦曰一载。</div>
+            <div class="b-row"><b>引申</b>载重、记载、一年半载、载入史册。</div>
+            <p class="b-use">用例：满载而归、载歌载舞、载入史册。</p>
+          </div>
+        </div>
+      </div>
+      <div class="card" data-k="shu" data-g="act" tabindex="0" role="button" aria-label="输，点击翻面">
+        <div class="card-inner">
+          <div class="face">
+            <div class="c-top"><span class="c-tag">形声 · 从车</span><span class="c-pin">shū</span></div>
+            <div class="c-zi"><span class="big">輸</span><span class="small">输</span></div>
+            <div class="c-foot"><span>俞声 · 转运</span><em>委输</em></div>
+          </div>
+          <div class="face back">
+            <div class="b-top"><h4>输 · 輸</h4><span>shū</span></div>
+            <p class="b-q">「輸，委輸也。」<br>——《说文解字》</p>
+            <div class="b-row"><b>本义</b>转运、运送；把东西从一处移到另一处。</div>
+            <div class="b-row"><b>引申</b>输送、传输；又引申为「输赢」之输。</div>
+            <p class="b-use">用例：《史记·平准书》屡见「转输」；今有输送、传输。</p>
+          </div>
+        </div>
+      </div>
+      <div class="card" data-k="gui" data-g="ext" tabindex="0" role="button" aria-label="轨，点击翻面">
+        <div class="card-inner">
+          <div class="face">
+            <div class="c-top"><span class="c-tag">形声 · 从车</span><span class="c-pin">guǐ</span></div>
+            <div class="c-zi"><span class="big">軌</span><span class="small">轨</span></div>
+            <div class="c-foot"><span>九声 · 车辙</span><em>辙迹即法度</em></div>
+          </div>
+          <div class="face back">
+            <div class="b-top"><h4>轨 · 軌</h4><span>guǐ</span></div>
+            <p class="b-q">「軌，車轍也。」<br>——《说文解字》</p>
+            <div class="b-row"><b>本义</b>车轮碾出的辙迹；两辙平行，故引申为法则。</div>
+            <div class="b-row"><b>引申</b>轨道、轨迹、法度、秩序。</div>
+            <p class="b-use">用例：车同轨（《史记·秦始皇本纪》）、步入正轨、图谋不轨。</p>
+          </div>
+        </div>
+      </div>
+      <div class="card" data-k="xuan" data-g="ext" tabindex="0" role="button" aria-label="轩，点击翻面">
+        <div class="card-inner">
+          <div class="face">
+            <div class="c-top"><span class="c-tag">形声 · 从车</span><span class="c-pin">xuān</span></div>
+            <div class="c-zi"><span class="big">軒</span><span class="small">轩</span></div>
+            <div class="c-foot"><span>干声 · 曲辕车</span><em>高而有帷</em></div>
+          </div>
+          <div class="face back">
+            <div class="b-top"><h4>轩 · 軒</h4><span>xuān</span></div>
+            <p class="b-q">「軒，曲輈藩車。」<br>——《说文解字》</p>
+            <div class="b-row"><b>本义</b>曲辕而设帷幕的车，古时大夫以上所乘。</div>
+            <div class="b-row"><b>引申</b>高（轩敞、轩昂）、有窗之廊（轩窗）、轩辕。</div>
+            <p class="b-use">用例：气宇轩昂、轩然大波；「轩辕」二字皆从车。</p>
+          </div>
+        </div>
+      </div>
+      <div class="card" data-k="qing" data-g="ext" tabindex="0" role="button" aria-label="轻，点击翻面">
+        <div class="card-inner">
+          <div class="face">
+            <div class="c-top"><span class="c-tag">形声 · 从车</span><span class="c-pin">qīng</span></div>
+            <div class="c-zi"><span class="big">輕</span><span class="small">轻</span></div>
+            <div class="c-foot"><span>巠声 · 轻车</span><em>轻便之车</em></div>
+          </div>
+          <div class="face back">
+            <div class="b-top"><h4>轻 · 輕</h4><span>qīng</span></div>
+            <p class="b-q">「輕，輕車也。」<br>——《说文解字》</p>
+            <div class="b-row"><b>本义</b>轻便的车，与「重车」相对；后泛指分量小。</div>
+            <div class="b-row"><b>引申</b>轻便、轻微、轻视、轻率、轻易。</div>
+            <p class="b-use">用例：韩愈「若驷马驾轻车，就熟路」；今有轻车熟路。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="flip-hint">点卡片翻面，回车也行</p>
+  </div>
+</section>
+
+<!-- ================= 义的出走 ================= -->
+<section class="sec" id="sense">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">伍</span>
+      <div class="sec-title">
+        <h2>义的引申</h2>
+        <p>一辆车，后来成了量词、机器、动作、姓与棋</p>
+      </div>
+    </div>
+
+    <div class="chain reveal">
+      <div class="step">
+        <span class="no">01 · 本义</span>
+        <h4>有轮之车</h4>
+        <p>《说文》：車，舆轮之总名也。兵车、乘车、田车，凡有轮者皆曰车。</p>
+        <p class="eg">「車，輿輪之總名也。」</p>
+      </div>
+      <div class="step">
+        <span class="no">02 · 特指</span>
+        <h4>战车与车驾</h4>
+        <p>春秋以车战为主，车数即国力，「千乘之国」是中等诸侯的规格。</p>
+        <p class="eg">「千乘之國」——《论语·先进》</p>
+      </div>
+      <div class="step">
+        <span class="no">03 · 量词</span>
+        <h4>一车所载</h4>
+        <p>由「一辆车」转为「一车之量」，成为计量单位，至今沿用。</p>
+        <p class="eg">「一車炭，千餘斤」——白居易《卖炭翁》</p>
+      </div>
+      <div class="step">
+        <span class="no">04 · 机械</span>
+        <h4>机器也叫车</h4>
+        <p>近代工业把「车」让给了机器：车床、车间、试车、刹车。</p>
+        <p class="eg">车床 · 车间 · 刹车</p>
+      </div>
+      <div class="step">
+        <span class="no">05 · 动作</span>
+        <h4>车零件</h4>
+        <p>「车一个零件」：名词动用，指在车床上切削成形；方言里「车水」是踩水车灌田。</p>
+        <p class="eg">车螺纹 · 车外圆 · 车水</p>
+      </div>
+      <div class="step">
+        <span class="no">06 · 姓与棋</span>
+        <h4>读 jū</h4>
+        <p>古音「车」近「居」（《释名》：言行所以居人也）。象棋的「车」、姓氏「车」，都读 jū。</p>
+        <p class="eg">车（jū）马炮 · 车（jū）姓</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= 成语 ================= -->
+<section class="sec" id="idiom">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">陆</span>
+      <div class="sec-title">
+        <h2>车在成语里</h2>
+        <p>六条，附出处与今义</p>
+      </div>
+    </div>
+
+    <div class="idioms reveal">
+      <div class="idm">
+        <h4>前车之鉴</h4>
+        <p class="src">《荀子·成相》</p>
+        <p class="mean">前面的车翻了，后面的车要引以为戒。<em>「鉴」本是铜镜。</em></p>
+        <p class="q">「前車已覆，後未知更何覺時。」</p>
+      </div>
+      <div class="idm">
+        <h4>杯水车薪</h4>
+        <p class="src">《孟子·告子上》</p>
+        <p class="mean">用一杯水去救一车着了火的柴，火灭不了。<em>喻力量太小，解决不了大问题。</em></p>
+        <p class="q">「以一杯水救一車薪之火也。」</p>
+      </div>
+      <div class="idm">
+        <h4>闭门造车</h4>
+        <p class="src">宋·朱熹《中庸或问》</p>
+        <p class="mean">原意是褒的：规格统一，闭门造的车，出门也合辙。今义已转成「不顾实际」</em></p>
+        <p class="q">「古語所謂閉門造車，出門合轍。」</p>
+      </div>
+      <div class="idm">
+        <h4>下车伊始</h4>
+        <p class="src">《礼记·乐记》</p>
+        <p class="mean">「下车」是到任：古时官员乘车赴任，到任即下车。<em>今多含一点讽意。</em></p>
+        <p class="q">「武王克殷…下車而封黃帝之後於薊。」</p>
+      </div>
+      <div class="idm">
+        <h4>车载斗量</h4>
+        <p class="src">《三国志·吴主传》</p>
+        <p class="mean">用车装、用斗量，形容极多。赵咨使魏，答曹丕问：像他这样的人多得数不清。</p>
+        <p class="q">「如臣之比，車載斗量，不可勝數。」</p>
+      </div>
+      <div class="idm">
+        <h4>螳臂当车</h4>
+        <p class="src">《庄子·人间世》</p>
+        <p class="mean">螳螂举臂挡车轮，自以为能。<em>「当」是抵挡。</em></p>
+        <p class="q">「其臂以當車轍，不知其不勝任也。」</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 连线测试 ================= -->
+<section class="sec" id="quiz">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">柒</span>
+      <div class="sec-title">
+        <h2>连线自测</h2>
+        <p>八个部件与形制，连到它对应的那个字</p>
+      </div>
+    </div>
+
+    <div class="quiz-bar reveal">
+      <p class="quiz-tip">先点左侧<b>部件</b>，再点右侧<b>字</b>；连错不罚，连对即锁。</p>
+      <div class="quiz-stat"><span>已连<b id="qDone">0</b>/8</span><span>误连<b id="qErr">0</b></span></div>
+    </div>
+
+    <div class="quiz-wrap reveal" id="quizWrap">
+      <svg class="quiz-lines" id="quizLines" aria-hidden="true"></svg>
+
+      <div class="q-col q-left" id="qLeft">
+        <button class="q-item" data-side="left" data-k="lun"><span class="no">01</span><span class="txt">两只圆轮的外圈，碾地而行</span><span class="mark">✓</span></button>
+        <button class="q-item" data-side="left" data-k="fu"><span class="no">02</span><span class="txt">三十根木条，一齐凑向毂心</span><span class="mark">✓</span></button>
+        <button class="q-item" data-side="left" data-k="gu"><span class="no">03</span><span class="txt">轮心的圆木，辐条所凑之处</span><span class="mark">✓</span></button>
+        <button class="q-item" data-side="left" data-k="zhou"><span class="no">04</span><span class="txt">横贯轮心，持轮而转</span><span class="mark">✓</span></button>
+        <button class="q-item" data-side="left" data-k="yuan"><span class="no">05</span><span class="txt">前伸的长木，缚畜挽车</span><span class="mark">✓</span></button>
+        <button class="q-item" data-side="left" data-k="yu"><span class="no">06</span><span class="txt">车中容人之所，人所居处</span><span class="mark">✓</span></button>
+        <button class="q-item" data-side="left" data-k="gui"><span class="no">07</span><span class="txt">车轮过处，留下两道痕迹</span><span class="mark">✓</span></button>
+        <button class="q-item" data-side="left" data-k="xuan"><span class="no">08</span><span class="txt">曲辕设帷，大夫所乘的高车</span><span class="mark">✓</span></button>
+      </div>
+
+      <div class="q-col q-right" id="qRight">
+        <button class="q-item" data-side="right" data-k="zhou"><span class="zi">轴</span><span class="mark">✓</span></button>
+        <button class="q-item" data-side="right" data-k="yu"><span class="zi">舆</span><span class="mark">✓</span></button>
+        <button class="q-item" data-side="right" data-k="lun"><span class="zi">轮</span><span class="mark">✓</span></button>
+        <button class="q-item" data-side="right" data-k="yuan"><span class="zi">辕</span><span class="mark">✓</span></button>
+        <button class="q-item" data-side="right" data-k="gui"><span class="zi">轨</span><span class="mark">✓</span></button>
+        <button class="q-item" data-side="right" data-k="fu"><span class="zi">辐</span><span class="mark">✓</span></button>
+        <button class="q-item" data-side="right" data-k="gu"><span class="zi">毂</span><span class="mark">✓</span></button>
+        <button class="q-item" data-side="right" data-k="xuan"><span class="zi">轩</span><span class="mark">✓</span></button>
+      </div>
+    </div>
+
+    <div class="quiz-res" id="quizRes">
+      <p>八对全中。舆、轮、轴、辕、辐、毂、轨、轩——<br>六个是车身上的零件，一个是车留下的痕迹，一个是整辆车的建制。<span id="quizResSub"></span></p>
+      <button class="btn-ghost" id="quizReset">重新连线</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 收束 ================= -->
+<section class="coda" id="end">
+  <div class="wrap">
+    <span class="zi-c">車</span>
+    <p>甲骨文一辆车，小篆上下两横，隶书拉直，楷书定型为七画，简体剩四画。<br>三千五百年，省掉的是细部，留下的是「有轮、能行」。</p>
+    <p class="sig">象形 · 部首 · 引申</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <b>参考与说明</b>
+      《说文解字》车部及段玉裁注 · 《甲骨文编》《金文编》字形 · 《考工记》车制 · 《释名·释车》古音 · 《汉字简化方案》（1956）。<br>
+      例句与成语出处：《诗经》《老子》《论语》《孟子》《庄子》《荀子》《战国策》《礼记·乐记》《史记》《三国志·吴主传》、白居易《卖炭翁》、朱熹《中庸或问》、韩愈《送石处士序》。<br>
+      古文字形为摹写示意，部件对应为结构说明，非拓本原影、非逐字考据。
+    </div>
+    <div class="foot-note">
+      <b>读法</b>
+      车：今读 chē；汉以前读 jū，取「人所居止」之义。
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- 滚动进度 ---------- */
+  var progress = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? h.scrollTop / max : 0;
+    progress.style.width = (p * 100) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- 进入视口 ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- 时间轴 ---------- */
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('.tl-node'));
+  var panes = Array.prototype.slice.call(document.querySelectorAll('.glyph-pane'));
+  var arts  = Array.prototype.slice.call(document.querySelectorAll('.era-article'));
+  var caps = {
+    jia:'商 · 甲骨文 · 摹写', jin:'西周—战国 · 金文 · 摹写',
+    zhuan:'秦 · 小篆 · 摹写', li:'汉 · 隶书 · 摹写',
+    kai:'魏晋以后 · 楷书', jian:'现代 · 简体'
+  };
+  var idxMap = {jia:'01',jin:'02',zhuan:'03',li:'04',kai:'05',jian:'06'};
+  var KEYS = ['jia','jin','zhuan','li','kai','jian'];
+  var eraMeta = {
+    jia:{mat:'龟甲、兽骨（多用牛肩胛与龟腹甲）',
+      tool:'青铜刀契刻，一笔下去只有直画与短弧',
+      why:'占卜记事，刻在硬骨上求快，于是省笔、省附件；写法随刻随变，没有定形。',
+      sx:'★★★★★'},
+    jin:{mat:'青铜器——鼎、盘、戈、钟',
+      tool:'陶范翻铸，线条可肥可圆，细部可铸',
+      why:'礼器铭文要庄重，先铸全形：辐条可数，衡轭俱全；西周中期以后改铸简式，只留一舆一轮，成为春秋战国主流。',
+      sx:'★★★★☆'},
+    zhuan:{mat:'刻石、诏版、印章',
+      tool:'毛笔起稿、金属刀刻定，线条须等粗',
+      why:'秦「书同文」：字形要统一、匀称、便于刻范，圆转改方折，象形退成结构。',
+      sx:'★★★☆☆'},
+    li:{mat:'简牍、帛书、碑石',
+      tool:'毛笔，一笔连写，可快可慢',
+      why:'汉代文书量大，书写求快：圆转拉直、笔画断开、出现波磔。古文字与今文字在此分开。',
+      sx:'★★☆☆☆'},
+    kai:{mat:'纸',
+      tool:'毛笔，后加雕版印刷',
+      why:'求规范、易识、可复制：七画定型，成为《说文》部首之一，凡从车之字皆以车为义符。',
+      sx:'★☆☆☆☆'},
+    jian:{mat:'纸、屏幕',
+      tool:'钢笔、印刷、像素',
+      why:'1956 年《汉字简化方案》取草书笔势楷化：一轮化作一横与一撇折，四画。',
+      sx:'☆☆☆☆☆'}
+  };
+  var capEl = document.getElementById('glyphCap');
+  var idxEl = document.getElementById('glyphIdx');
+  var rotBtn = document.getElementById('rotBtn');
+  var zhuanWrap = document.getElementById('zhuanWrap');
+  var track = document.getElementById('tlTrack');
+  var knob = document.getElementById('tlKnob');
+  var fill = document.getElementById('tlFill');
+  var autoBtn = document.getElementById('tlAuto');
+  var prevBtn = document.getElementById('tlPrev');
+  var nextBtn = document.getElementById('tlNext');
+  var STEP = 100 / 6;
+  var cur = 0;
+
+  function setIdx(i, byUser){
+    i = Math.max(0, Math.min(KEYS.length - 1, i));
+    var k = KEYS[i];
+    cur = i;
+    nodes.forEach(function(n, j){
+      var on = (j === i);
+      n.classList.toggle('is-on', on);
+      n.classList.toggle('is-past', j < i);
+      n.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panes.forEach(function(p){ p.classList.toggle('is-on', p.dataset.pane === k); });
+    arts.forEach(function(a){ a.classList.toggle('is-on', a.dataset.era === k); });
+    capEl.textContent = caps[k];
+    idxEl.textContent = idxMap[k] + ' / 06';
+    rotBtn.hidden = (k !== 'zhuan');
+    if (k !== 'zhuan' && zhuanWrap.classList.contains('is-rot')){
+      zhuanWrap.classList.remove('is-rot');
+      rotBtn.textContent = '↻ 横过来看';
+      capEl.style.maxWidth = '';
+      capEl.style.lineHeight = '';
+    }
+    knob.style.left = (STEP / 2 + i * STEP) + '%';
+    fill.style.width = (i * STEP) + '%';
+    track.setAttribute('aria-valuenow', String(i + 1));
+    track.setAttribute('aria-valuetext', caps[k]);
+    var m = eraMeta[k];
+    if (m){
+      document.getElementById('emMat').textContent = m.mat;
+      document.getElementById('emTool').textContent = m.tool;
+      document.getElementById('emWhy').textContent = m.why;
+      document.getElementById('emSx').textContent = m.sx;
+    }
+    prevBtn.disabled = (i === 0);
+    nextBtn.disabled = (i === KEYS.length - 1);
+    if (byUser) stopAuto();
+  }
+
+  function idxFromX(x){
+    var r = track.getBoundingClientRect();
+    if (!r.width) return cur;
+    return Math.round(((x - r.left) / r.width) * 6 - 0.5);
+  }
+
+  var dragging = false;
+  track.addEventListener('pointerdown', function(e){
+    dragging = true;
+    track.classList.add('is-drag');
+    try{ track.setPointerCapture(e.pointerId); }catch(err){}
+    setIdx(idxFromX(e.clientX), true);
+  });
+  track.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    setIdx(idxFromX(e.clientX), true);
+  });
+  function endDrag(){ dragging = false; track.classList.remove('is-drag'); }
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown'){ e.preventDefault(); setIdx(cur + 1, true); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp'){ e.preventDefault(); setIdx(cur - 1, true); }
+  });
+  prevBtn.addEventListener('click', function(){ setIdx(cur - 1, true); });
+  nextBtn.addEventListener('click', function(){ setIdx(cur + 1, true); });
+
+  var autoTimer = null;
+  function stopAuto(){
+    if (autoTimer){ clearInterval(autoTimer); autoTimer = null; }
+    autoBtn.classList.remove('is-on');
+    autoBtn.textContent = '▶ 从头演一遍';
+  }
+  autoBtn.addEventListener('click', function(){
+    if (autoTimer){ stopAuto(); return; }
+    if (cur >= KEYS.length - 1) setIdx(0, false);
+    autoBtn.classList.add('is-on');
+    autoBtn.textContent = '❙❙ 暂停';
+    autoTimer = setInterval(function(){
+      if (cur >= KEYS.length - 1){ stopAuto(); return; }
+      setIdx(cur + 1, false);
+    }, 3200);
+  });
+
+  setIdx(0, false);
+
+  var zhuanCap = '横视之：两竖为轮，中框为舆，长横为轴。';
+  rotBtn.addEventListener('click', function(){
+    zhuanWrap.classList.toggle('is-rot');
+    var rot = zhuanWrap.classList.contains('is-rot');
+    rotBtn.textContent = rot ? '↺ 竖回来' : '↻ 横过来看';
+    capEl.textContent = rot ? zhuanCap : caps[KEYS[cur]];
+    capEl.style.maxWidth = rot ? '72%' : '';
+    capEl.style.lineHeight = rot ? '1.7' : '';
+  });
+
+  /* ---------- 车体部件 ---------- */
+  var anatData = {
+    heng:{name:'衡',py:'héng',idx:'01',
+      desc:'辕端的横木，与辕垂直，两端各系一轭，用以驾马。衡是传力的第一站：畜力由此入辕，再由辕推舆。',
+      quote:'「衡」本是车上之木，后借为「衡量」「平衡」——秤杆与车衡，形制本相通。',
+      rel:'衡、轭、辕'},
+    e:{name:'轭',py:'è',idx:'02',
+      desc:'衡下扼于马颈的曲木，形如「人」字，夹住马颈，把拉力传给衡。一衡双轭，故一车常驾两马。',
+      quote:'从车，厄声。「厄」有困扼之义，正合其用。',
+      rel:'轭'},
+    yuan:{name:'辕',py:'yuán',idx:'03',
+      desc:'车前驾牲畜的长木，自舆下前伸；单辕者亦曰「辀」。辕的长短曲直，决定一车的灵活与平稳。',
+      quote:'《说文》：轅，輈也。轩车之「轩」，即取曲辀之义。',
+      rel:'辕、辀、轩'},
+    yu:{name:'舆',py:'yú',idx:'04',
+      desc:'车厢，人所居处。舆在上而轴在下，舆载人，轴承舆，一轮之转由此及于全身。',
+      quote:'《说文》：輿，車輿也。后引申为承载：地舆、舆情，皆从「载众」一义来。',
+      rel:'舆、轺、辇'},
+    zhou:{name:'轴',py:'zhóu',idx:'05',
+      desc:'横贯两轮、承舆而转的长木。轴端加「軎」，再贯「辖」以防轮脱出——今日「管辖」之「辖」，正是这根销子。',
+      quote:'《说文》：軸，持輪也。轴不动而轮转，是车能行的关键。',
+      rel:'轴、軎、辖'},
+    gu:{name:'毂',py:'gǔ',idx:'06',
+      desc:'车轮中心的圆木，辐条所凑之处。三十辐共一毂，毂空其中，方能容轴而转。',
+      quote:'《说文》：轂，輻所湊也。《老子》「三十辐共一毂，当其无，有车之用」。',
+      rel:'毂、辐、轮'},
+    lun:{name:'轮',py:'lún',idx:'07',
+      desc:'车轮。外圈曰辋（牙），内辐凑毂，轮与轴相持而行。一轮之圆，是全车唯一与地相接之处。',
+      quote:'《说文》：有輻曰輪，無輻曰輇。',
+      rel:'轮、辋、輇'},
+    fu:{name:'辐',py:'fú',idx:'08',
+      desc:'车轮的辐条，一端张于辋，一端凑于毂，三十根均匀受力，轮才圆而不偏。',
+      quote:'《说文》：輻，輪轑也。众辐凑毂，故有「辐辏」之喻。',
+      rel:'辐、毂、辋'}
+  };
+  var hsBtns = Array.prototype.slice.call(document.querySelectorAll('.hs'));
+  var anatPaths = Array.prototype.slice.call(document.querySelectorAll('.anat-svg .p'));
+  var aiIdx = document.getElementById('aiIdx');
+  var aiName = document.getElementById('aiName');
+  var aiPy = document.getElementById('aiPy');
+  var aiDesc = document.getElementById('aiDesc');
+  var aiQuote = document.getElementById('aiQuote');
+  var aiRel = document.getElementById('aiRel');
+
+  function showPart(k){
+    var d = anatData[k];
+    if (!d) return;
+    hsBtns.forEach(function(b){ b.classList.toggle('is-on', b.dataset.k === k); });
+    anatPaths.forEach(function(p){ p.classList.toggle('is-on', p.dataset.k === k); });
+    aiIdx.textContent = d.idx + ' / 08 · 部件';
+    aiName.textContent = d.name;
+    aiPy.textContent = d.py;
+    aiDesc.textContent = d.desc;
+    aiQuote.textContent = d.quote;
+    aiRel.textContent = d.rel;
+  }
+  hsBtns.forEach(function(b){
+    b.addEventListener('click', function(){ showPart(b.dataset.k); });
+  });
+  anatPaths.forEach(function(p){
+    p.style.cursor = 'pointer';
+    p.addEventListener('click', function(){ showPart(p.dataset.k); });
+  });
+  showPart('heng');
+
+  /* ---------- 卡片翻面 ---------- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var flipped = {}, cardDone = document.getElementById('cardDone');
+  cards.forEach(function(c){
+    function flip(){
+      c.classList.toggle('flipped');
+      if (c.classList.contains('flipped')) flipped[c.dataset.k] = 1;
+      if (cardDone) cardDone.textContent = String(Object.keys(flipped).length);
+    }
+    c.addEventListener('click', flip);
+    c.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); flip(); }
+    });
+  });
+
+  /* ---------- 分组筛选 ---------- */
+  var fgs = Array.prototype.slice.call(document.querySelectorAll('.fg'));
+  fgs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var g = btn.dataset.g;
+      fgs.forEach(function(b){ b.classList.toggle('is-on', b === btn); });
+      cards.forEach(function(c){ c.classList.toggle('is-hide', !(g === 'all' || c.dataset.g === g)); });
+    });
+  });
+
+  /* ---------- 连线测试 ---------- */
+  var wrap = document.getElementById('quizWrap');
+  var lineLayer = document.getElementById('quizLines');
+  var lefts = Array.prototype.slice.call(document.querySelectorAll('#qLeft .q-item'));
+  var rights = Array.prototype.slice.call(document.querySelectorAll('#qRight .q-item'));
+  var doneEl = document.getElementById('qDone');
+  var errEl = document.getElementById('qErr');
+  var resEl = document.getElementById('quizRes');
+  var resSub = document.getElementById('quizResSub');
+  var resetBtn = document.getElementById('quizReset');
+
+  var selected = null;
+  var matched = [];      // [{lk, rk}]
+  var errors = 0;
+  var startTime = null;
+
+  function findLeft(k){ return lefts.filter(function(el){ return el.dataset.k === k; })[0]; }
+  function findRight(k){ return rights.filter(function(el){ return el.dataset.k === k; })[0]; }
+
+  function anchor(el, side){
+    var r = el.getBoundingClientRect();
+    var w = wrap.getBoundingClientRect();
+    return {
+      x: (side === 'left' ? r.right : r.left) - w.left,
+      y: r.top - w.top + r.height / 2
+    };
+  }
+
+  function curve(p1, p2, cls){
+    var mx = (p1.x + p2.x) / 2;
+    var d = 'M' + p1.x + ' ' + p1.y + ' C' + mx + ' ' + p1.y + ',' + mx + ' ' + p2.y + ',' + p2.x + ' ' + p2.y;
+    var ns = 'http://www.w3.org/2000/svg';
+    var path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke-linecap', 'round');
+    if (cls === 'bad'){
+      path.setAttribute('stroke', '#b0422d');
+      path.setAttribute('stroke-width', '2');
+      path.setAttribute('stroke-dasharray', '5 5');
+    } else {
+      path.setAttribute('stroke', '#e4c785');
+      path.setAttribute('stroke-width', '1.6');
+      path.setAttribute('opacity', '0.75');
+      path.style.filter = 'drop-shadow(0 0 4px rgba(228,199,133,.35))';
+    }
+    lineLayer.appendChild(path);
+    return path;
+  }
+
+  function redraw(){
+    lineLayer.innerHTML = '';
+    matched.forEach(function(m){
+      var l = findLeft(m.lk), r = findRight(m.rk);
+      if (l && r){ curve(anchor(l, 'left'), anchor(r, 'right'), 'ok'); }
+    });
+  }
+
+  function updateStat(){
+    doneEl.textContent = String(matched.length);
+    errEl.textContent = String(errors);
+  }
+
+  function check(){
+    if (matched.length === 8){
+      var secs = startTime ? Math.round((Date.now() - startTime) / 1000) : 0;
+      resSub.textContent = '用时 ' + secs + ' 秒 · 误连 ' + errors + ' 次';
+      resEl.classList.add('is-on');
+    }
+  }
+
+  lefts.forEach(function(el){
+    el.addEventListener('click', function(){
+      if (el.classList.contains('is-done')) return;
+      if (selected) selected.classList.remove('is-sel');
+      selected = (selected === el) ? null : el;
+      if (selected) {
+        selected.classList.add('is-sel');
+        if (!startTime) startTime = Date.now();
+      }
+    });
+  });
+
+  rights.forEach(function(el){
+    el.addEventListener('click', function(){
+      if (el.classList.contains('is-done') || !selected) return;
+      var lk = selected.dataset.k, rk = el.dataset.k;
+      if (lk === rk){
+        matched.push({lk:lk, rk:rk});
+        var l = selected;
+        l.classList.remove('is-sel');
+        l.classList.add('is-done');
+        el.classList.add('is-done');
+        selected = null;
+        redraw();
+        updateStat();
+        check();
+      } else {
+        errors += 1;
+        updateStat();
+        var p = curve(anchor(selected, 'left'), anchor(el, 'right'), 'bad');
+        el.classList.add('is-bad');
+        var tmp = selected;
+        tmp.classList.add('is-bad');
+        setTimeout(function(){
+          el.classList.remove('is-bad');
+          tmp.classList.remove('is-bad');
+          if (p && p.parentNode) p.parentNode.removeChild(p);
+        }, 700);
+        tmp.classList.remove('is-sel');
+        selected = null;
+      }
+    });
+  });
+
+  function resetQuiz(){
+    matched = []; errors = 0; selected = null; startTime = null;
+    lefts.concat(rights).forEach(function(el){
+      el.classList.remove('is-done', 'is-sel', 'is-bad');
+    });
+    lineLayer.innerHTML = '';
+    resEl.classList.remove('is-on');
+    resSub.textContent = '';
+    updateStat();
+  }
+  resetBtn.addEventListener('click', resetQuiz);
+
+  var rTimer = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(rTimer);
+    rTimer = setTimeout(redraw, 120);
+  });
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ setTimeout(redraw, 200); });
+  }
+  setTimeout(redraw, 300);
+  updateStat();
+
+  /* ---------- 导航高亮 ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var secs = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window){
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          navLinks.forEach(function(a){ a.classList.remove('is-on'); });
+          var i = secs.indexOf(en.target);
+          if (i > -1) navLinks[i].classList.add('is-on');
+        }
+      });
+    }, {rootMargin:'-45% 0px -45% 0px'});
+    secs.forEach(function(s){ if (s) io2.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
