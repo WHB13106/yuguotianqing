@@ -949,6 +949,7 @@ p.lead{
   transform:translate(calc(-50% + var(--dx,0px)),-50%);
   transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s;
   -webkit-user-drag:none;pointer-events:auto;
+  touch-action:none;-webkit-tap-highlight-color:transparent;
 }
 .drag .dl{left:29%;}
 .drag .dr{left:71%;}
@@ -958,7 +959,7 @@ p.lead{
   transform:translate(-50%,-50%) scale(.85);opacity:0;
   transition:.7s cubic-bezier(.2,.8,.2,1);text-align:center;
   padding:18px 30px;border:1px solid rgba(220,167,106,.3);border-radius:16px;
-  background:rgba(23,16,9,.72);white-space:nowrap;
+  background:rgba(23,16,9,.72);white-space:nowrap;pointer-events:none;
 }
 .dseal.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
 .dseal .word{font-weight:600;font-size:32px;line-height:1.2;letter-spacing:.14em;color:var(--gold);}
@@ -1178,6 +1179,10 @@ p.lead{
   margin-top:20px;font-size:clamp(14px,3.9vw,17px);letter-spacing:.22em;
   color:rgba(200,171,134,.82);font-weight:400;
 }
+.hero-src{
+  margin-top:10px;font-size:11px;letter-spacing:.18em;
+  color:rgba(188,162,129,.55);font-weight:400;
+}
 .anim-txt .ch{
   display:inline-block;opacity:0;
   transform:translateY(.4em) rotate(2deg);
@@ -1294,10 +1299,10 @@ p.lead{
   <div class="sheen s1" aria-hidden="true"></div>
   <div class="sheen s2" aria-hidden="true"></div>
   <div class="relics" aria-hidden="true">
-    <div class="insc" style="left:2%;opacity:.9">王田雨年大吉日月土方貝車馬戈邑邦中家國王勿雨年</div>
-    <div class="insc" style="left:9%;opacity:.55;font-size:9px">卜貞旬亡禍王大令众人曰協田其受年</div>
-    <div class="insc" style="right:2%;opacity:.9">家國邑邦戈馬車貝方土月日吉大年雨田王</div>
-    <div class="insc" style="right:9%;opacity:.55;font-size:9px">貞王勿伐土方雨不正年大有</div>
+    <div class="insc" style="left:2%;opacity:.9">天下之本在国</div>
+    <div class="insc" style="left:9%;opacity:.55;font-size:9px">国之本在家</div>
+    <div class="insc" style="right:2%;opacity:.9">家之本在身</div>
+    <div class="insc" style="right:9%;opacity:.55;font-size:9px">天下国家之本在身</div>
     <img class="r1" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OUBObiPgNohjCUxez66cR4SmnXg" alt="">
     <img class="r2" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KVxvbb4lPoiZkzxlWIdcWNNwnHd" alt="">
     <img class="r3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DHsnbp95koepfUxlaH7cOvshnBe" alt="">
@@ -1314,6 +1319,7 @@ p.lead{
       <span class="glow g2w"><img class="g2 rv d3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ChbjbIMoVoqCD4xv9llctiQen6g" alt="小篆 家"></span>
     </div>
     <div class="hero-line anim-txt rv d2" aria-label="溯其本源，鉴往知来">溯其本源，鉴往知来</div>
+    <div class="hero-src rv d3">语出《孟子·离娄上》</div>
   </div>
   <a class="enter" href="#sec0"><span style="font-size: 13px">循声而去</span><i class="ar" style="font-size: 14px">↓</i></a>
 </header>
@@ -1519,7 +1525,7 @@ p.lead{
 
     <div class="nat" id="natBox">
       <div class="tl" id="tlStrip">
-        <button type="button" class="tl-node on" data-i="0"><span class="tl-era">西周</span><span class="tl-src">尚书·金縢</span></button>
+        <button type="button" class="tl-node on" data-i="0"><span class="tl-era">周初</span><span class="tl-src">尚书·金縢</span></button>
         <button type="button" class="tl-node" data-i="1"><span class="tl-era">春秋</span><span class="tl-src">左传</span></button>
         <button type="button" class="tl-node" data-i="2"><span class="tl-era">战国</span><span class="tl-src">荀子</span></button>
         <button type="button" class="tl-node" data-i="3"><span class="tl-era">今天</span><span class="tl-src">现代汉语</span></button>
@@ -1546,7 +1552,7 @@ p.lead{
     </div>
 
     <div class="quiz" id="quizBox">
-      <div class="quiz-q">小测：「国家」最早连用，出自哪一句？</div>
+      <div class="quiz-q">小测：「国家」二字较早连用，出自哪一句？</div>
       <div class="quiz-opts">
         <button type="button" class="quiz-opt" data-a="0">《左传·成公二年》：政亡，则国家从之</button>
         <button type="button" class="quiz-opt" data-a="1">《尚书·金縢》：我国家礼亦宜之</button>
@@ -1678,7 +1684,8 @@ p.lead{
       <li>人民日报海外版，<span class="g">《风雨沧桑话「国」字》</span>，2016-08-16，<a class="a" href="https://paper.people.com.cn/rmrbhwb/html/2016-08/16/content_1704352.htm" target="_blank" rel="noopener">原文</a>。</li>
       <li>中国纪检监察杂志，<span class="g">《「国」「家」：国是大家，家如小国》</span>，2017年第6期，<a class="a" href="https://zgjjjc.ccdi.gov.cn/bqml/bqxx/201703/t20170324_96249.html" target="_blank" rel="noopener">原文</a>。</li>
       <li>汉典（zdic.net）字源字形页：<a class="a" href="https://zdic.net/hant/%E5%9C%8B" target="_blank" rel="noopener">國</a>、<a class="a" href="https://zdic.net/hant/%E5%AE%B6" target="_blank" rel="noopener">家</a>。</li>
-      <li><span class="g">传世文献用例</span>：「国家」早期连用见《尚书·周书·金縢》「惟朕小子其新逆，我国家礼亦宜之」；《左传·成公二年》「政亡，则国家从之」（<a class="a" href="https://ctext.org/chun-qiu-zuo-zhuan/cheng-gong-er-nian/zh" target="_blank" rel="noopener">原文</a>）；《荀子·荣辱》「是诸侯之所以取国家也」（<a class="a" href="https://m.gushiwen.cn/guwen/bookv_4a32cdd8bea7.aspx" target="_blank" rel="noopener">原文</a>）。</li>
+      <li><span class="g">「国家」早期连用用例</span>：《尚书·周书·金縢》「惟朕小子其新逆，我国家礼亦宜之」（<a class="a" href="https://www.shidianguji.com/book/SK0170/chapter/1k1mc9v1wk302" target="_blank" rel="noopener">原文</a>）；《左传·成公二年》「政亡，则国家从之，弗可止也已」（<a class="a" href="https://ctext.org/chun-qiu-zuo-zhuan/cheng-gong-er-nian/zh" target="_blank" rel="noopener">原文</a>）；《荀子·荣辱》「政令法，举措时，听断公……是诸侯之所以取国家也」（<a class="a" href="https://m.gushiwen.cn/guwen/bookv_4a32cdd8bea7.aspx" target="_blank" rel="noopener">原文</a>）。</li>
+      <li><span class="g">语料核对</span>：以上传世文献用例，另经北京大学中国语言学研究中心 CCL 古代汉语语料库检索核对（<a class="a" href="https://cclcorpus.pku.edu.cn/" target="_blank" rel="noopener">CCL 语料库</a>）；语料本身的正确性以原典为准。</li>
       <li>字形图：甲骨、金文、小篆各体取自<a class="a" href="https://zdic.net/hant/%E5%9C%8B" target="_blank" rel="noopener">汉典字形库</a>与<a class="a" href="https://oraclebonescript.dev/ziku" target="_blank" rel="noopener">甲骨文字库</a>的公开字形，经裁剪、等比放大与统一着色处理；释义与断代依《说文解字》及甲骨、金文通行考释。</li>
     </ol>
     <p class="refs-note">配乐：歌曲《国家》，成龙、刘媛媛演唱，王平久作词、金培达作曲。音源由使用者本人提供并仅用于本页个人展示，版权归原作者及权利人所有。</p>
@@ -1713,8 +1720,8 @@ p.lead{
 
 /* ========== 背景字底（字团拼贴） ========== */
 (function(){
-  const CHARS = ['國','家','或','宀','豕','囗','戈','田','言','心','人','門','里','中','字','脉','邦','宅'];
-  const COLS = ['國\u3000家\u3000合\u3000鄉\u3000音\u3000宅\u3000邦\u3000中','家\u3000國\u3000音\u3000鄉\u3000合\u3000中\u3000邦\u3000宅'];
+  const CHARS = ['天','下','之','本','在','国','家','身'];
+  const COLS = ['天\u3000下\u3000之\u3000本\u3000在\u3000国','国\u3000之\u3000本\u3000在\u3000家\u3000家\u3000之\u3000本\u3000在\u3000身'];
   let seed = 23;
   const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   const pick = a => a[Math.floor(rnd() * a.length)];
@@ -1777,8 +1784,10 @@ p.lead{
 (function(){
   const box = document.querySelector('.hero .field');
   if (!box) return;
-  const POOL = '王田雨年吉大卜貞旬亡禍令眾人口曰協其受勿伐方土月日明星辰車馬牛羊犬豕魚鳥木水火山貝玉戈邑邦中家國安字文手目耳心亞束南西';
+  /* 语出《孟子·离娄上》：天下之本在国，国之本在家，家之本在身。 */
+  const PASSAGE = '天下之本在国国之本在家家之本在身';
   const COLS = 13;
+  const per = Math.ceil((PASSAGE.length * 6) / COLS);
   const W = () => box.clientWidth || 390, H = () => box.clientHeight || 844;
   let seed = 41;
   const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
@@ -1786,15 +1795,15 @@ p.lead{
     box.innerHTML = '';
     const w = W(), h = H();
     for (let c = 0; c < COLS; c++){
+      const right = COLS - 1 - c;                 /* 右起竖排，先读右侧 */
+      const seg = [];
+      for (let i = 0; i < per; i++) seg.push(PASSAGE[(right * per + i) % PASSAGE.length]);
       const x = (c / COLS) * 100 + (rnd() * 3 - 1);
-      const n = 10 + Math.floor(rnd() * 10);
       const size = 11 + rnd() * 9;
       const alpha = .032 + rnd() * .04;
       const top = -6 + rnd() * 8;
-      let txt = '';
-      for (let i = 0; i < n; i++) txt += POOL[Math.floor(rnd() * POOL.length)] + '\u3000';
       const sp = document.createElement('span');
-      sp.textContent = txt;
+      sp.textContent = seg.join('\u3000');
       sp.style.left = x.toFixed(2) + '%';
       sp.style.top = top.toFixed(1) + '%';
       sp.style.fontSize = size.toFixed(1) + 'px';
@@ -1879,6 +1888,8 @@ function showById(id){
   const i = PAGES.findIndex(p => p.id === id);
   if (i >= 0){
     playNote(id); activate(i);
+    if (window.__bgmResume) window.__bgmResume();
+    if (id !== 'sec0'){ const dia = document.getElementById('diaAudio'); if (dia && !dia.paused) dia.pause(); }
     const v = PAGE_VOICE[id]; if (v) narrate(v);
   }
 }
@@ -1954,7 +1965,7 @@ try{
   const bgm = document.getElementById('bgm');
   const btn = document.getElementById('aud');
   const lb  = document.getElementById('audLb');
-  let want = true, faded = 0, autoStarted = false;
+  let want = true, manualPause = false, faded = 0;
   bgm.volume = 0;
   function label(on){ lb.textContent = on ? '《国家》· 正放' : '听一首《国家》'; btn.classList.toggle('on', on); }
   function fadeIn(){
@@ -1966,33 +1977,33 @@ try{
   }
   function play(){
     const p = bgm.play();
-    if (p && p.then) p.then(function(){ want = true; label(true); fadeIn(); })
+    if (p && p.then) p.then(function(){ want = true; manualPause = false; label(true); fadeIn(); })
       .catch(function(){ want = false; label(false); });
   }
   btn.addEventListener('click', function(){
-    if (bgm.paused){ play(); } else { bgm.pause(); want = false; label(false); }
+    if (bgm.paused){ play(); } else { bgm.pause(); want = false; manualPause = true; label(false); }
   });
   bgm.addEventListener('error', function(){
     lb.textContent = '音源未载入'; btn.classList.remove('on');
   });
-  function auto(){
-    if (autoStarted) return;
+  /* 切换章节、再次触摸时，若非手动暂停则把配乐续上，避免一直停在静音 */
+  function resume(){
     if (window.__soundChoice === 'off') return;
-    autoStarted = true;
-    if (want && bgm.paused) play();
+    if (manualPause) return;
+    if (bgm.paused) play();
   }
+  window.__bgmResume = resume;
   window.addEventListener('scroll', function(){
     btn.classList.toggle('mini', window.scrollY > window.innerHeight * 0.85);
-    if (window.scrollY > 40) auto();
+    if (window.scrollY > 40) resume();
   }, {passive:true});
-  // 第一次触摸/点击页面任意处即起播（移动端浏览器的自动播放策略只认手势）
   function autoExcept(e){
     if (window.__soundChoice === 'off') return;
     if (e.target && e.target.closest && e.target.closest('.aud')) return;
-    auto();
+    resume();
   }
-  document.addEventListener('touchstart', autoExcept, {once:true, passive:true});
-  document.addEventListener('click', autoExcept, {once:true});
+  document.addEventListener('touchstart', autoExcept, {passive:true});
+  document.addEventListener('click', autoExcept);
 })();
 
 
@@ -2479,7 +2490,7 @@ buildFlow({
   let fused = false, cur = null;
 
   const TL = [
-    { h:'最早连用：周王自称王国', q:'「惟朕小子其新逆，我国家礼亦宜之。」', p:'传世文献里最早一批「国家」连用，前面加「我」字，是周王对自己王国的自称，和「我邦」「朕邦」一类，还不是大家通用的公共词。', n:'出处：《尚书·周书·金縢》' },
+    { h:'早期连用：成王迎周公', q:'「惟朕小子其新逆，我国家礼亦宜之。」', p:'传世文献中较早见到的「国家」连用之一。句中「我国家」即我们国家，是国与家连言，指周王室这一统治共同体，与「我邦」一类；此时两字尚未凝固成现代意义的双音词。', n:'出处：《尚书·周书·金縢》' },
     { h:'多指一个政治共同体', q:'「政亡，则国家从之，弗可止也已。」', p:'这时「国家」大量出现，多指一个政治共同体：国政一丢，国家也就跟着败亡。「国」「家」本是诸侯、大夫两级采邑，谈治理时常常连用。', n:'出处：《左传·成公二年》' },
     { h:'诸子沿用，与天下社稷并举', q:'「政令法，举措时，听断公……是诸侯之所以取国家也。」', p:'诸子沿用「国家」一词，与「天下」「社稷」并举，指称治理所依托的那片共同体；它仍和特定政权、家族相连，还不是抽象概念。', n:'出处：《荀子·荣辱》' },
     { h:'凝固成现代汉语双音节词', q:'「国家」', p:'两字长期连用，凝固成现代汉语里的双音节词，不再单指某一块封地，而泛指一整个共同体；读音合成一个词，中间不再停顿。', n:'说明：双音节化是汉语词汇演变的通行规律，据历代文献用例归纳' }
@@ -2498,8 +2509,8 @@ buildFlow({
 
   const QUIZ = {
     ans: 1,
-    ok: '答对了。最早见于西周《尚书·金縢》，是周王对自己王国的自称；《左传》《荀子》是后世沿用。',
-    no: '不是这一句。最早见于西周《尚书·金縢》「我国家礼亦宜之」，《左传》《荀子》是后世沿用。'
+    ok: '答对了。这一句出自《尚书·周书·金縢》，记周成王迎回周公之事；《左传》《荀子》是后世沿用。',
+    no: '不是这一句。较早的连用语例见《尚书·周书·金縢》「惟朕小子其新逆，我国家礼亦宜之」，《左传》《荀子》是后世沿用。'
   };
   const quizAns = document.getElementById('quizAns');
   function quizShow(i){
@@ -2680,9 +2691,11 @@ buildFlow({
     if (fused) return;
     const t = e.target.closest('img');
     if (!t) return;
+    e.preventDefault();
     const base = parseFloat(t.style.getPropertyValue('--dx')) || 0;
     cur = {el:t, x:e.clientX, base:base, dir: t === L ? 1 : -1};
-    try { drag.setPointerCapture(e.pointerId); } catch(err){}
+    t.style.transition = 'none';
+    try { t.setPointerCapture(e.pointerId); } catch(err){}
   });
   drag.addEventListener('pointermove', function(e){
     if (!cur) return;
@@ -2690,12 +2703,14 @@ buildFlow({
     v = Math.max(0, Math.min(110, v));
     cur.el.style.setProperty('--dx', (v * cur.dir) + 'px');
   });
-  drag.addEventListener('pointerup', function(){
+  function endDrag(){
     if (!cur) return;
+    cur.el.style.transition = '';
     cur = null;
     if (gap() < 92) fuse();
-  });
-  drag.addEventListener('pointercancel', function(){ cur = null; });
+  }
+  drag.addEventListener('pointerup', endDrag);
+  drag.addEventListener('pointercancel', endDrag);
 
   let fusedByTime = false;
   const io = new IntersectionObserver(function(es){
