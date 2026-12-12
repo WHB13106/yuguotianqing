@@ -1678,7 +1678,7 @@ p.lead{
       <li>人民日报海外版，<span class="g">《风雨沧桑话「国」字》</span>，2016-08-16，<a class="a" href="https://paper.people.com.cn/rmrbhwb/html/2016-08/16/content_1704352.htm" target="_blank" rel="noopener">原文</a>。</li>
       <li>中国纪检监察杂志，<span class="g">《「国」「家」：国是大家，家如小国》</span>，2017年第6期，<a class="a" href="https://zgjjjc.ccdi.gov.cn/bqml/bqxx/201703/t20170324_96249.html" target="_blank" rel="noopener">原文</a>。</li>
       <li>汉典（zdic.net）字源字形页：<a class="a" href="https://zdic.net/hant/%E5%9C%8B" target="_blank" rel="noopener">國</a>、<a class="a" href="https://zdic.net/hant/%E5%AE%B6" target="_blank" rel="noopener">家</a>。</li>
-      <li><span class="g">CCL 语料库</span>（北京大学中国语言学研究中心，<a class="a" href="https://corpus.pku.edu.cn/" target="_blank" rel="noopener">古代汉语／现代汉语</a>）：「国家」用例对照。早期连用见《左传·成公二年》「政亡，则国家从之」（<a class="a" href="https://ctext.org/chun-qiu-zuo-zhuan/cheng-gong-er-nian/zh" target="_blank" rel="noopener">原文</a>）；《荀子·荣辱》「是诸侯之所以取国家也」（<a class="a" href="https://m.gushiwen.cn/guwen/bookv_4a32cdd8bea7.aspx" target="_blank" rel="noopener">原文</a>）。</li>
+      <li><span class="g">传世文献用例</span>：「国家」早期连用见《尚书·周书·金縢》「惟朕小子其新逆，我国家礼亦宜之」；《左传·成公二年》「政亡，则国家从之」（<a class="a" href="https://ctext.org/chun-qiu-zuo-zhuan/cheng-gong-er-nian/zh" target="_blank" rel="noopener">原文</a>）；《荀子·荣辱》「是诸侯之所以取国家也」（<a class="a" href="https://m.gushiwen.cn/guwen/bookv_4a32cdd8bea7.aspx" target="_blank" rel="noopener">原文</a>）。</li>
       <li>字形图：甲骨、金文、小篆各体取自<a class="a" href="https://zdic.net/hant/%E5%9C%8B" target="_blank" rel="noopener">汉典字形库</a>与<a class="a" href="https://oraclebonescript.dev/ziku" target="_blank" rel="noopener">甲骨文字库</a>的公开字形，经裁剪、等比放大与统一着色处理；释义与断代依《说文解字》及甲骨、金文通行考释。</li>
     </ol>
     <p class="refs-note">配乐：歌曲《国家》，成龙、刘媛媛演唱，王平久作词、金培达作曲。音源由使用者本人提供并仅用于本页个人展示，版权归原作者及权利人所有。</p>
@@ -1924,7 +1924,7 @@ document.querySelectorAll('.jia-split .js-part').forEach(function(b){
     if(d) d.textContent=b.dataset.m;
   });
 });
-document.getElementById('backTop').addEventListener('click', () => showById('hero'));
+document.getElementById('backTop').addEventListener('click', () => { document.getElementById('refPanel').classList.remove('show'); showById('hero'); });
 const enterBtn=document.querySelector('.hero .enter');
 if (enterBtn) enterBtn.addEventListener('click', e => { e.preventDefault(); showById('sec0'); });
 
@@ -2479,10 +2479,10 @@ buildFlow({
   let fused = false, cur = null;
 
   const TL = [
-    { h:'最早连用：周王自称王国', q:'「惟朕小子其新逆，我国家礼亦宜之。」', p:'传世文献里最早一批「国家」连用，前面加「我」字，是周王对自己王国的自称，和「我邦」「朕邦」一类，还不是大家通用的公共词。', n:'语料参考：CCL 古代汉语语料库 ·《尚书·周书·金縢》' },
-    { h:'多指一个政治共同体', q:'「政亡，则国家从之，弗可止也已。」', p:'这时「国家」大量出现，多指一个政治共同体：国政一丢，国家也就跟着败亡。「国」「家」本是诸侯、大夫两级采邑，谈治理时常常连用。', n:'语料参考：CCL 古代汉语语料库 ·《左传·成公二年》' },
-    { h:'诸子沿用，与天下社稷并举', q:'「政令法，举措时，听断公……是诸侯之所以取国家也。」', p:'诸子沿用「国家」一词，与「天下」「社稷」并举，指称治理所依托的那片共同体；它仍和特定政权、家族相连，还不是抽象概念。', n:'语料参考：CCL 古代汉语语料库 ·《荀子·荣辱》' },
-    { h:'凝固成现代汉语双音节词', q:'「国家」', p:'两字长期连用，凝固成现代汉语里的双音节词，不再单指某一块封地，而泛指一整个共同体；读音合成一个词，中间不再停顿。', n:'语料参考：CCL 现代汉语语料库' }
+    { h:'最早连用：周王自称王国', q:'「惟朕小子其新逆，我国家礼亦宜之。」', p:'传世文献里最早一批「国家」连用，前面加「我」字，是周王对自己王国的自称，和「我邦」「朕邦」一类，还不是大家通用的公共词。', n:'出处：《尚书·周书·金縢》' },
+    { h:'多指一个政治共同体', q:'「政亡，则国家从之，弗可止也已。」', p:'这时「国家」大量出现，多指一个政治共同体：国政一丢，国家也就跟着败亡。「国」「家」本是诸侯、大夫两级采邑，谈治理时常常连用。', n:'出处：《左传·成公二年》' },
+    { h:'诸子沿用，与天下社稷并举', q:'「政令法，举措时，听断公……是诸侯之所以取国家也。」', p:'诸子沿用「国家」一词，与「天下」「社稷」并举，指称治理所依托的那片共同体；它仍和特定政权、家族相连，还不是抽象概念。', n:'出处：《荀子·荣辱》' },
+    { h:'凝固成现代汉语双音节词', q:'「国家」', p:'两字长期连用，凝固成现代汉语里的双音节词，不再单指某一块封地，而泛指一整个共同体；读音合成一个词，中间不再停顿。', n:'说明：双音节化是汉语词汇演变的通行规律，据历代文献用例归纳' }
   ];
   function tlShow(i){
     const d = TL[i];
@@ -2732,9 +2732,13 @@ buildFlow({
   const dmSend = document.getElementById('dmSend');
   const dmWarn = document.getElementById('dmWarn');
   const MINE_MAX = 3;
-  // 前端敏感词过滤：仅拦截明显辱骂、涉黄涉暴与不当表述（本地词表，非云端审核）
-  const BAD_WORDS = ['傻逼','sb','废物','滚蛋','白痴','脑残','贱货','婊','操你','妈的','fuck','shit','bitch','asshole','恐吓','杀人','炸弹','毒品','赌博','台独','藏独','疆独','反动','暴力','色情','妓女'];
-  function hasBadWord(t){ const low = t.toLowerCase(); return BAD_WORDS.some(w => low.includes(w.toLowerCase())); }
+  // 前端敏感词过滤：拦截辱骂、涉黄涉暴、毒品赌博及不当表述（本地词表，非云端审核；归一化后再匹配，可绕过空格、标点拆分）
+  const BAD_WORDS = ['傻逼','傻笔','煞笔','sb','废物','滚蛋','白痴','脑残','贱货','婊子','操你','妈的','他妈的','狗屁','混蛋','王八蛋','贱人','狗娘','娘炮','死全家','fuck','shit','bitch','asshole','bastard','porn','nigger','恐吓','杀人','砍人','炸弹','枪支','凶器','斗殴','血腥','毒品','大麻','海洛因','冰毒','吸毒','贩毒','赌博','赌场','下注','妓女','嫖','鸡巴','强奸','猥亵','色情','卖淫','嫖娼','台独','藏独','疆独','港独','反动','分裂国家','颠覆','黑鬼'];
+  function _flat(t){ return t.toLowerCase().replace(/[\s\p{P}\p{S}]/gu,''); }
+  function hasBadWord(t){
+    const low=t.toLowerCase(), flat=_flat(t);
+    return BAD_WORDS.some(w=>{ const k=w.toLowerCase(); return low.includes(k)||flat.includes(k); });
+  }
   function realText(t){ return t.replace(/[\s\p{P}]/gu, ''); }
   function sendDm(){
     const raw = dmInput.value.trim();
