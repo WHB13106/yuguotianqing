@@ -1179,17 +1179,6 @@ p.lead{
   margin-top:20px;font-size:clamp(14px,3.9vw,17px);letter-spacing:.22em;
   color:rgba(200,171,134,.82);font-weight:400;
 }
-.hq{margin-top:10px;}
-.hq-text{
-  margin-top:0;font-size:clamp(13px,3.6vw,15px);letter-spacing:.12em;
-  color:rgba(220,196,158,.9);line-height:1.6;text-shadow:0 2px 12px rgba(12,8,4,.85);
-  transition:opacity .5s ease, transform .5s ease;
-}
-.hq-src{
-  margin-top:6px;font-size:11px;letter-spacing:.18em;color:rgba(188,162,129,.6);
-  transition:opacity .5s ease;
-}
-.hq.fade .hq-text,.hq.fade .hq-src{opacity:0;transform:translateY(6px);}
 .anim-txt .ch{
   display:inline-block;opacity:0;
   transform:translateY(.4em) rotate(2deg);
@@ -1326,10 +1315,6 @@ p.lead{
       <span class="glow g2w"><img class="g2 rv d3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ChbjbIMoVoqCD4xv9llctiQen6g" alt="小篆 家"></span>
     </div>
     <div class="hero-line anim-txt rv d2" aria-label="溯其本源，鉴往知来">溯其本源，鉴往知来</div>
-    <div class="hq rv d3">
-      <div class="hq-text" id="hqText">天下之本在国，国之本在家，家之本在身。</div>
-      <div class="hq-src" id="hqSrc">《孟子·离娄上》</div>
-    </div>
   </div>
   <a class="enter" href="#sec0"><span style="font-size: 13px">循声而去</span><i class="ar" style="font-size: 14px">↓</i></a>
 </header>
@@ -1794,14 +1779,8 @@ p.lead{
 (function(){
   const box = document.querySelector('.hero .field');
   if (!box) return;
-  /* 首屏轮换典出：四条均为页面已核对的传世文献用例 */
-  window.HERO_QUOTES = [
-    { t: '天下之本在国，国之本在家，家之本在身。', s: '《孟子·离娄上》' },
-    { t: '身修而后家齐，家齐而后国治，国治而后天下平。', s: '《礼记·大学》' },
-    { t: '天子建国，诸侯立家。', s: '《左传·桓公二年》' },
-    { t: '惟朕小子其新逆，我国家礼亦宜之。', s: '《尚书·周书·金縢》' }
-  ];
-  const PASSAGE = window.HERO_QUOTES.map(q => q.t.replace(/[，。、；：「」]/g, '')).join('');
+  /* 背景浮字：取家国经典名句的字，铺陈为暗场字墙（不标出处） */
+  const PASSAGE = '天下之本在国国之本在家家之本在身身修而后家齐家齐而后国治国治而后天下平天子建国诸侯立家我国家礼亦宜之';
   const COLS = 13;
   const per = Math.ceil((PASSAGE.length * 6) / COLS);
   const W = () => box.clientWidth || 390, H = () => box.clientHeight || 844;
@@ -1835,27 +1814,6 @@ p.lead{
   }
   draw();
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 260); });
-})();
-
-/* ========== 首屏：名句与出处轮换 ========== */
-(function(){
-  const quotes = window.HERO_QUOTES || [];
-  if (!quotes.length) return;
-  const box = document.querySelector('.hero .hq');
-  const tEl = document.getElementById('hqText');
-  const sEl = document.getElementById('hqSrc');
-  if (!box || !tEl || !sEl) return;
-  let i = 0;
-  function show(){
-    box.classList.add('fade');
-    setTimeout(function(){
-      i = (i + 1) % quotes.length;
-      tEl.textContent = quotes[i].t;
-      sEl.textContent = quotes[i].s;
-      box.classList.remove('fade');
-    }, 480);
-  }
-  setInterval(show, 4600);
 })();
 
 /* ========== 首屏：光标改变国／家的投影方向 ========== */
